@@ -1,0 +1,9 @@
+# SO e editores
+.ai-jail
+
+# Node
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
