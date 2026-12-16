@@ -1,11 +1,13 @@
 # AGENTS.md — Regras para agentes de IA
 
-Este repositório pertence a `viniciussm07` e está hospedado em
-`https://github.com/viniciussm07/crimes-sanca`.
+Este repositório pertence à organização `datacrime-brasil` e está hospedado em
+`https://github.com/datacrime-brasil/datacrime`.
 
-O GitHub Project associado é o **#5 — "Crimes Sanca - Backlog"**
-(`https://github.com/users/viniciussm07/projects/5`). Estas regras valem
-também para qualquer outro Project da conta que venha a ser usado neste projeto.
+O GitHub Project associado ao repositório é o **#1 — "DataCrime Platform"**
+(`https://github.com/orgs/datacrime-brasil/projects/1`). O antigo Project #5
+("Crimes Sanca - Backlog"), pertencente à conta `viniciussm07`, não está mais
+vinculado ao repositório. Estas regras valem também para qualquer outro Project
+que venha a ser usado neste projeto.
 
 ## Regra principal: somente leitura por padrão
 
@@ -92,7 +94,7 @@ Limitações verificadas:
 ## Autorização
 
 - A autorização deve ser explícita e específica: por exemplo, "crie uma issue
-  com este texto" ou "adicione este item ao Project #5 e marque Status = Todo".
+  com este texto" ou "adicione este item ao Project #1 e marque Status = Todo".
 - Um pedido genérico como "implemente essa feature" autoriza apenas alterações
   locais; não autoriza escrita via API, criação de PR/issue nem edição de
   Project.
