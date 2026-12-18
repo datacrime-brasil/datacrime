@@ -1,0 +1,479 @@
+{
+  "versao": 1,
+  "atualizadoEm": "2026-12-18",
+  "categorias": [
+    {
+      "id": "furtos",
+      "nome": "Furtos",
+      "sensivel": false
+    },
+    {
+      "id": "roubos",
+      "nome": "Roubos",
+      "sensivel": false
+    },
+    {
+      "id": "contra_pessoa",
+      "nome": "Contra a pessoa",
+      "sensivel": false
+    },
+    {
+      "id": "transito",
+      "nome": "Trânsito",
+      "sensivel": false
+    },
+    {
+      "id": "drogas",
+      "nome": "Drogas",
+      "sensivel": false
+    },
+    {
+      "id": "armas",
+      "nome": "Armas",
+      "sensivel": false
+    },
+    {
+      "id": "crimes_sexuais",
+      "nome": "Crimes sexuais",
+      "sensivel": true
+    },
+    {
+      "id": "homicidios",
+      "nome": "Homicídios e tentativas",
+      "sensivel": true
+    },
+    {
+      "id": "latrocinio",
+      "nome": "Latrocínio",
+      "sensivel": true
+    },
+    {
+      "id": "violencia_domestica",
+      "nome": "Violência doméstica",
+      "sensivel": true
+    },
+    {
+      "id": "extorsao_sequestro",
+      "nome": "Extorsão mediante sequestro",
+      "sensivel": true
+    },
+    {
+      "id": "nao_classificado",
+      "nome": "Não classificado",
+      "sensivel": true
+    }
+  ],
+  "naturezas": [
+    {
+      "id": "furto_outros",
+      "nome": "Furto - outros",
+      "categoriaId": "furtos",
+      "sensivel": false,
+      "valoresOriginais": [
+        "FURTO - OUTROS"
+      ]
+    },
+    {
+      "id": "furto_veiculo",
+      "nome": "Furto de veículo",
+      "categoriaId": "furtos",
+      "sensivel": false,
+      "valoresOriginais": [
+        "FURTO DE VEÍCULO"
+      ]
+    },
+    {
+      "id": "furto_carga",
+      "nome": "Furto de carga",
+      "categoriaId": "furtos",
+      "sensivel": false,
+      "valoresOriginais": [
+        "FURTO DE CARGA"
+      ]
+    },
+    {
+      "id": "roubo_outros",
+      "nome": "Roubo - outros",
+      "categoriaId": "roubos",
+      "sensivel": false,
+      "valoresOriginais": [
+        "ROUBO - OUTROS"
+      ]
+    },
+    {
+      "id": "roubo_veiculo",
+      "nome": "Roubo de veículo",
+      "categoriaId": "roubos",
+      "sensivel": false,
+      "valoresOriginais": [
+        "ROUBO DE VEÍCULO"
+      ]
+    },
+    {
+      "id": "roubo_carga",
+      "nome": "Roubo de carga",
+      "categoriaId": "roubos",
+      "sensivel": false,
+      "valoresOriginais": [
+        "ROUBO DE CARGA"
+      ]
+    },
+    {
+      "id": "lesao_corporal_dolosa",
+      "nome": "Lesão corporal dolosa",
+      "categoriaId": "contra_pessoa",
+      "sensivel": false,
+      "valoresOriginais": [
+        "LESÃO CORPORAL DOLOSA"
+      ]
+    },
+    {
+      "id": "lesao_corporal_culposa_outras",
+      "nome": "Lesão corporal culposa - outras",
+      "categoriaId": "contra_pessoa",
+      "sensivel": false,
+      "valoresOriginais": [
+        "LESÃO CORPORAL CULPOSA - OUTRAS",
+        "LESÃO CORPORAL CULPOSA – OUTRAS"
+      ]
+    },
+    {
+      "id": "lesao_corporal_culposa_transito",
+      "nome": "Lesão corporal culposa por acidente de trânsito",
+      "categoriaId": "transito",
+      "sensivel": false,
+      "valoresOriginais": [
+        "LESÃO CORPORAL CULPOSA POR ACIDENTE DE TRÂNSITO"
+      ]
+    },
+    {
+      "id": "trafico_entorpecentes",
+      "nome": "Tráfico de entorpecentes",
+      "categoriaId": "drogas",
+      "sensivel": false,
+      "valoresOriginais": [
+        "TRÁFICO DE ENTORPECENTES",
+        "TRAFICO DE ENTORPECENTES"
+      ]
+    },
+    {
+      "id": "apreensao_entorpecentes",
+      "nome": "Apreensão de entorpecentes",
+      "categoriaId": "drogas",
+      "sensivel": false,
+      "valoresOriginais": [
+        "APREENSÃO DE ENTORPECENTES"
+      ]
+    },
+    {
+      "id": "porte_entorpecentes",
+      "nome": "Porte de entorpecentes",
+      "categoriaId": "drogas",
+      "sensivel": false,
+      "valoresOriginais": [
+        "PORTE DE ENTORPECENTES"
+      ]
+    },
+    {
+      "id": "porte_arma",
+      "nome": "Porte de arma",
+      "categoriaId": "armas",
+      "sensivel": false,
+      "valoresOriginais": [
+        "PORTE DE ARMA"
+      ]
+    },
+    {
+      "id": "estupro",
+      "nome": "Estupro",
+      "categoriaId": "crimes_sexuais",
+      "sensivel": true,
+      "valoresOriginais": [
+        "ESTUPRO"
+      ]
+    },
+    {
+      "id": "estupro_vulneravel",
+      "nome": "Estupro de vulnerável",
+      "categoriaId": "crimes_sexuais",
+      "sensivel": true,
+      "valoresOriginais": [
+        "ESTUPRO DE VULNERÁVEL"
+      ]
+    },
+    {
+      "id": "homicidio_doloso",
+      "nome": "Homicídio doloso",
+      "categoriaId": "homicidios",
+      "sensivel": true,
+      "valoresOriginais": [
+        "HOMICÍDIO DOLOSO"
+      ]
+    },
+    {
+      "id": "tentativa_homicidio",
+      "nome": "Tentativa de homicídio",
+      "categoriaId": "homicidios",
+      "sensivel": true,
+      "valoresOriginais": [
+        "TENTATIVA DE HOMICÍDIO",
+        "TENTATIVA DE HOMICIDIO"
+      ]
+    },
+    {
+      "id": "homicidio_culposo_transito",
+      "nome": "Homicídio culposo por acidente de trânsito",
+      "categoriaId": "homicidios",
+      "sensivel": true,
+      "valoresOriginais": [
+        "HOMICÍDIO CULPOSO POR ACIDENTE DE TRÂNSITO",
+        "HOMICIDIO CULPOSO POR ACIDENTE DE TRANSITO"
+      ]
+    },
+    {
+      "id": "homicidio_culposo_outros",
+      "nome": "Homicídio culposo - outros",
+      "categoriaId": "homicidios",
+      "sensivel": true,
+      "valoresOriginais": [
+        "HOMICÍDIO CULPOSO OUTROS"
+      ]
+    },
+    {
+      "id": "lesao_corporal_seguida_morte",
+      "nome": "Lesão corporal seguida de morte",
+      "categoriaId": "homicidios",
+      "sensivel": true,
+      "valoresOriginais": [
+        "LESÃO CORPORAL SEGUIDA DE MORTE"
+      ]
+    },
+    {
+      "id": "latrocinio",
+      "nome": "Latrocínio",
+      "categoriaId": "latrocinio",
+      "sensivel": true,
+      "valoresOriginais": [
+        "LATROCÍNIO"
+      ]
+    },
+    {
+      "id": "extorsao_mediante_sequestro",
+      "nome": "Extorsão mediante sequestro",
+      "categoriaId": "extorsao_sequestro",
+      "sensivel": true,
+      "valoresOriginais": [
+        "EXTORSÃO MEDIANTE SEQUESTRO"
+      ]
+    },
+    {
+      "id": "nao_classificado",
+      "nome": "Não classificado",
+      "categoriaId": "nao_classificado",
+      "sensivel": true,
+      "valoresOriginais": []
+    }
+  ],
+  "mapeamentoNaturezas": {
+    "FURTO - OUTROS": "furto_outros",
+    "FURTO DE VEÍCULO": "furto_veiculo",
+    "FURTO DE CARGA": "furto_carga",
+    "ROUBO - OUTROS": "roubo_outros",
+    "ROUBO DE VEÍCULO": "roubo_veiculo",
+    "ROUBO DE CARGA": "roubo_carga",
+    "LESÃO CORPORAL DOLOSA": "lesao_corporal_dolosa",
+    "LESÃO CORPORAL CULPOSA - OUTRAS": "lesao_corporal_culposa_outras",
+    "LESÃO CORPORAL CULPOSA – OUTRAS": "lesao_corporal_culposa_outras",
+    "LESÃO CORPORAL CULPOSA POR ACIDENTE DE TRÂNSITO": "lesao_corporal_culposa_transito",
+    "TRÁFICO DE ENTORPECENTES": "trafico_entorpecentes",
+    "TRAFICO DE ENTORPECENTES": "trafico_entorpecentes",
+    "APREENSÃO DE ENTORPECENTES": "apreensao_entorpecentes",
+    "PORTE DE ENTORPECENTES": "porte_entorpecentes",
+    "PORTE DE ARMA": "porte_arma",
+    "ESTUPRO": "estupro",
+    "ESTUPRO DE VULNERÁVEL": "estupro_vulneravel",
+    "HOMICÍDIO DOLOSO": "homicidio_doloso",
+    "TENTATIVA DE HOMICÍDIO": "tentativa_homicidio",
+    "TENTATIVA DE HOMICIDIO": "tentativa_homicidio",
+    "HOMICÍDIO CULPOSO POR ACIDENTE DE TRÂNSITO": "homicidio_culposo_transito",
+    "HOMICIDIO CULPOSO POR ACIDENTE DE TRANSITO": "homicidio_culposo_transito",
+    "HOMICÍDIO CULPOSO OUTROS": "homicidio_culposo_outros",
+    "LESÃO CORPORAL SEGUIDA DE MORTE": "lesao_corporal_seguida_morte",
+    "LATROCÍNIO": "latrocinio",
+    "EXTORSÃO MEDIANTE SEQUESTRO": "extorsao_mediante_sequestro"
+  },
+  "regrasEspeciais": [
+    {
+      "id": "violencia_domestica_art129_9",
+      "campo": "RUBRICA",
+      "operador": "contem",
+      "valor": "129 § 9",
+      "categoriaId": "violencia_domestica",
+      "sensivel": true,
+      "observacao": "Classifica o subcaso de violência doméstica (art. 129, § 9º) como sensível; o restante de LESÃO CORPORAL DOLOSA permanece em contra_pessoa."
+    }
+  ],
+  "tiposLocal": [
+    {
+      "id": "via_publica",
+      "nome": "Via Pública"
+    },
+    {
+      "id": "residencia",
+      "nome": "Residência"
+    },
+    {
+      "id": "outros",
+      "nome": "Outros"
+    },
+    {
+      "id": "comercio_servicos",
+      "nome": "Comércio e Serviços"
+    },
+    {
+      "id": "area_nao_ocupada",
+      "nome": "Area não Ocupada"
+    },
+    {
+      "id": "condominio_residencial",
+      "nome": "Condomínio Residencial"
+    },
+    {
+      "id": "estabelecimento_ensino",
+      "nome": "Estabelecimento de Ensino"
+    },
+    {
+      "id": "unidade_rural",
+      "nome": "Unidade Rural"
+    },
+    {
+      "id": "restaurante_afins",
+      "nome": "Restaurante e Afins"
+    },
+    {
+      "id": "lazer_recreacao",
+      "nome": "Lazer e Recreação"
+    },
+    {
+      "id": "estacionamento_garagem",
+      "nome": "Estacionamento/Garagem"
+    },
+    {
+      "id": "saude",
+      "nome": "Saúde"
+    },
+    {
+      "id": "rodovia_estrada",
+      "nome": "Rodovia/Estrada"
+    },
+    {
+      "id": "centro_comercial_empresarial",
+      "nome": "Centro Comercial/Empresarial"
+    },
+    {
+      "id": "condominio_comercial",
+      "nome": "Condomínio Comercial"
+    },
+    {
+      "id": "terminal_estacao",
+      "nome": "Terminal/Estação"
+    },
+    {
+      "id": "entidade_assistencial",
+      "nome": "Entidade Assistencial"
+    },
+    {
+      "id": "shopping_center",
+      "nome": "Shopping Center"
+    },
+    {
+      "id": "estabelecimento_bancario",
+      "nome": "Estabelecimento Bancário"
+    },
+    {
+      "id": "escritorio",
+      "nome": "Escritório"
+    },
+    {
+      "id": "templo_afins",
+      "nome": "Templo e Afins"
+    },
+    {
+      "id": "reparticao_publica",
+      "nome": "Repartição Pública"
+    },
+    {
+      "id": "servicos_bens_publicos",
+      "nome": "Serviços e Bens Públicos"
+    },
+    {
+      "id": "local_clandestino_ilegal",
+      "nome": "Local Clandestino/Ilegal"
+    },
+    {
+      "id": "hospedagem",
+      "nome": "Hospedagem"
+    },
+    {
+      "id": "estabelecimento_industrial",
+      "nome": "Estabelecimento Industrial"
+    },
+    {
+      "id": "favela",
+      "nome": "Favela"
+    },
+    {
+      "id": "internet",
+      "nome": "Internet"
+    },
+    {
+      "id": "estabelecimento_prisional",
+      "nome": "Estabelecimento Prisional"
+    },
+    {
+      "id": "ferroviario",
+      "nome": "Ferroviário"
+    },
+    {
+      "id": "nao_classificado",
+      "nome": "Não classificado"
+    }
+  ],
+  "mapeamentoTiposLocal": {
+    "Via Pública": "via_publica",
+    "Residência": "residencia",
+    "Outros": "outros",
+    "Comércio e Serviços": "comercio_servicos",
+    "Area não Ocupada": "area_nao_ocupada",
+    "Condomínio Residencial": "condominio_residencial",
+    "Estabelecimento de Ensino": "estabelecimento_ensino",
+    "Unidade Rural": "unidade_rural",
+    "Restaurante e Afins": "restaurante_afins",
+    "Lazer e Recreação": "lazer_recreacao",
+    "Estacionamento/Garagem": "estacionamento_garagem",
+    "Saúde": "saude",
+    "Rodovia/Estrada": "rodovia_estrada",
+    "Centro Comercial/Empresarial": "centro_comercial_empresarial",
+    "Condomínio Comercial": "condominio_comercial",
+    "Terminal/Estação": "terminal_estacao",
+    "Entidade Assistencial": "entidade_assistencial",
+    "Shopping Center": "shopping_center",
+    "Estabelecimento Bancário": "estabelecimento_bancario",
+    "Escritório": "escritorio",
+    "Templo e Afins": "templo_afins",
+    "Repartição Pública": "reparticao_publica",
+    "Serviços e Bens Públicos": "servicos_bens_publicos",
+    "Local Clandestino/Ilegal": "local_clandestino_ilegal",
+    "Hospedagem": "hospedagem",
+    "Estabelecimento Industrial": "estabelecimento_industrial",
+    "Favela": "favela",
+    "Internet": "internet",
+    "Estabelecimento Prisional": "estabelecimento_prisional",
+    "Ferroviário": "ferroviario"
+  },
+  "fallback": {
+    "naturezaId": "nao_classificado",
+    "categoriaId": "nao_classificado",
+    "tipoLocalId": "nao_classificado"
+  }
+}
