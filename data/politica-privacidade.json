@@ -1,0 +1,167 @@
+{
+  "versao": 1,
+  "atualizadoEm": "2026-12-18",
+  "fonteDicionario": "data/dicionario.json",
+  "statusAprovacao": "pendente",
+  "limiares": {
+    "celula": 5,
+    "bairro": 5,
+    "categoriaSensivel": 10
+  },
+  "categoriasSensiveis": [
+    "crimes_sexuais",
+    "homicidios",
+    "latrocinio",
+    "violencia_domestica",
+    "extorsao_sequestro",
+    "nao_classificado"
+  ],
+  "regrasEspeciais": [
+    {
+      "id": "violencia_domestica_art129_9",
+      "campo": "RUBRICA",
+      "operador": "contem",
+      "valor": "129 § 9",
+      "categoriaDestino": "violencia_domestica"
+    }
+  ],
+  "cubosPublicos": {
+    "totaisMunicipio": {
+      "esquema": ["diaDoAno", "categoriaId", "total"],
+      "categorias": "todas",
+      "escopoGeografico": "municipio",
+      "granularidadeTemporal": "dia",
+      "supressao": {
+        "aplicarSomenteCategoriasSensiveis": true,
+        "minimo": 10,
+        "acao": "omitir"
+      }
+    },
+    "celulas": {
+      "esquema": ["diaDoAno", "celulaId", "categoriaId", "tipoLocalId", "total"],
+      "categorias": "nao_sensiveis",
+      "escopoGeografico": "celula_h3",
+      "resolucaoH3Minima": 9,
+      "granularidadeTemporal": "dia",
+      "supressao": {
+        "aplicarSomenteCategoriasSensiveis": false,
+        "minimo": 5,
+        "acao": "omitir"
+      }
+    },
+    "bairros": {
+      "esquema": ["diaDoAno", "bairroId", "categoriaId", "total"],
+      "categorias": "nao_sensiveis",
+      "escopoGeografico": "bairro",
+      "granularidadeTemporal": "dia",
+      "supressao": {
+        "aplicarSomenteCategoriasSensiveis": false,
+        "minimo": 5,
+        "acao": "omitir"
+      }
+    },
+    "recortesAmplos": {
+      "esquema": ["mes", "categoriaId", "total"],
+      "categorias": "sensiveis",
+      "escopoGeografico": "municipio",
+      "granularidadeTemporal": "mes",
+      "supressao": {
+        "aplicarSomenteCategoriasSensiveis": true,
+        "minimo": 10,
+        "acao": "omitir"
+      }
+    }
+  },
+  "chavesTopoPermitidas": [
+    "versao",
+    "ano",
+    "cobertura",
+    "totaisMunicipio",
+    "celulas",
+    "bairros",
+    "recortesAmplos"
+  ],
+  "colunasBrutasProibidas": [
+    "LATITUDE",
+    "LONGITUDE",
+    "LOGRADOURO",
+    "NUMERO_LOGRADOURO",
+    "BAIRRO",
+    "NUM_BO",
+    "ANO_BO",
+    "NOME_DEPARTAMENTO",
+    "NOME_SECCIONAL",
+    "NOME_DELEGACIA",
+    "NOME_DELEGACIA_CIRCUNSCRICAO",
+    "NOME_DEPARTAMENTO_CIRCUNSCRICAO",
+    "NOME_SECCIONAL_CIRCUNSCRICAO",
+    "NOME_MUNICIPIO",
+    "NOME_MUNICIPIO_CIRCUNSCRICAO",
+    "DATA_OCORRENCIA_BO",
+    "DATA_REGISTRO",
+    "DATA_COMUNICACAO_BO",
+    "HORA_OCORRENCIA_BO",
+    "DESC_PERIODO",
+    "DESCR_PERIODO",
+    "RUBRICA",
+    "DESCR_CONDUTA",
+    "DESCR_TIPOLOCAL",
+    "DESCR_SUBTIPOLOCAL",
+    "NATUREZA_APURADA",
+    "NOME_DELEGACIA_CIRCUNCRIÇÃO",
+    "NOME_DEPARTAMENTO_CIRCUNCRIÇÃO",
+    "NOME_SECCIONAL_CIRCUNCRIÇÃO",
+    "NOME_MUNICIPIO_CIRCUNCRIÇÃO"
+  ],
+  "proibicoes": [
+    "coordenadas exatas ou qualquer latitude/longitude em arquivo público",
+    "endereços, logradouros e números de endereço",
+    "registros individuais, base bruta e boletins de ocorrência",
+    "categorias sensíveis em celulas, bairros ou qualquer recorte geográfico sub-municipal",
+    "contagens abaixo do limiar aplicável, mesmo em CSV ou detalhe de interface",
+    "preenchimento de dias/meses sem cobertura com zero",
+    "exportação de dados suprimidos por CSV ou API"
+  ],
+  "criteriosDeTeste": [
+    {
+      "id": "T-PRIV-01",
+      "descricao": "Nenhum JSON público contém chave ou texto das colunas brutas proibidas."
+    },
+    {
+      "id": "T-PRIV-02",
+      "descricao": "Nenhuma categoria em categoriasSensiveis aparece em celulas ou bairros."
+    },
+    {
+      "id": "T-PRIV-03",
+      "descricao": "Toda entrada de celulas tem total >= 5; entradas com 1 a 4 são omitidas."
+    },
+    {
+      "id": "T-PRIV-04",
+      "descricao": "Toda entrada de bairros tem total >= 5; entradas com 1 a 4 são omitidas."
+    },
+    {
+      "id": "T-PRIV-05",
+      "descricao": "Entradas de categorias sensíveis em totaisMunicipio e recortesAmplos têm total >= 10; entradas com 1 a 9 são omitidas."
+    },
+    {
+      "id": "T-PRIV-06",
+      "descricao": "Todo categoriaId usado nos cubos existe em data/dicionario.json e a flag sensivel coincide com categoriasSensiveis."
+    },
+    {
+      "id": "T-PRIV-07",
+      "descricao": "Datas/dias sem cobertura não aparecem como total 0; a cobertura é informada em metadados."
+    },
+    {
+      "id": "T-PRIV-08",
+      "descricao": "Exportações CSV e detalhes da UI usam apenas os cubos públicos já suprimidos e não exibem contagens abaixo dos limiares."
+    },
+    {
+      "id": "T-PRIV-09",
+      "descricao": "Valores desconhecidos de natureza/tipo de local caem em nao_classificado, que é tratado como sensível."
+    },
+    {
+      "id": "T-PRIV-10",
+      "descricao": "Todos os IDs de categoria, tipoLocal, célula H3 (resolução >= 9) e bairro são válidos e referenciam os dicionários/geometrias oficiais."
+    }
+  ]
+}
