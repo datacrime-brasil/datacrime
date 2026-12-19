@@ -97,6 +97,7 @@ Critérios adicionais de teste interno (não publicados):
 - Qualquer mudança de limiar, lista de categorias sensíveis ou formato de cubo exige nova versão de `data/politica-privacidade.json`/`data/dicionario.json`, atualização deste documento e dos testes.
 - Exceções ou decisões específicas devem ser registradas na metodologia e no changelog do projeto.
 - Os arquivos públicos não podem conter `null` ou `0` usados para mascarar supressão; a omissão da entrada é a representação de supressão.
+- A verificação de termos de uso, dados abertos e privacidade da SSP-SP está registrada em `docs/fontes/ssp-termos-privacidade.md`; não há licença explícita localizada para redistribuição do XLSX bruto, que permanece fora do repositório.
 
 ## 7. Critérios de aceite da issue #6
 
