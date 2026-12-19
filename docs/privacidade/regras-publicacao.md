@@ -1,6 +1,6 @@
 # Regras de privacidade, publicação e supressão (Fase 0 — issue #6)
 
-- **Status:** versão 1 — **proposta consolidada para aprovação do desenvolvedor** (`statusAprovacao: "pendente"` em `data/politica-privacidade.json`).
+- **Status:** versão 1 — **aprovada pelo desenvolvedor em 2026-12-18** (`statusAprovacao: "aprovado"` em `data/politica-privacidade.json`).
 - **Data:** 2026-12-18.
 - **Escopo:** definir o que pode ser gravado nos arquivos públicos, os limiares de supressão, as categorias sensíveis e os critérios verificáveis para testes automatizados de privacidade no ETL/cliente/CSV.
 - **Documento irmão:** `data/politica-privacidade.json` (política legível por máquina, consumida pelo pipeline e pelos testes).
@@ -100,8 +100,8 @@ Critérios adicionais de teste interno (não publicados):
 
 ## 7. Critérios de aceite da issue #6
 
-- [ ] Documento de regras de publicação e supressão aprovado pelo desenvolvedor.
+- [x] Documento de regras de publicação e supressão aprovado pelo desenvolvedor.
 - [x] Lista de categorias sensíveis fechada.
 - [x] Critérios verificáveis para testes automatizados de privacidade.
 
-**Pendência de aprovação:** o documento e a política estão em versão 1; após revisão do desenvolvedor, atualizar `statusAprovacao` para `"aprovado"` (e registrar a data) em `data/politica-privacidade.json`.
+**Aprovação:** documento e política aprovados em 2026-12-18; `statusAprovacao: "aprovado"` registrado em `data/politica-privacidade.json`.

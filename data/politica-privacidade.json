@@ -2,7 +2,8 @@
   "versao": 1,
   "atualizadoEm": "2026-12-18",
   "fonteDicionario": "data/dicionario.json",
-  "statusAprovacao": "pendente",
+  "statusAprovacao": "aprovado",
+  "dataAprovacao": "2026-12-18",
   "limiares": {
     "celula": 5,
     "bairro": 5,
