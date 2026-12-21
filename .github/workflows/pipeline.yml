@@ -1,0 +1,136 @@
+name: Pipeline de dados e deploy
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # Segunda-feira 12:17 UTC = 09:17 de Brasília
+    - cron: "17 12 * * 1"
+  workflow_dispatch:
+    inputs:
+      backfill:
+        description: "Baixar todos os anos (2022–atual) com --force e reprocessar"
+        type: boolean
+        default: false
+      data_extracao:
+        description: "Data de extração ISO (AAAA-MM-DD); vazio = hoje UTC"
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+  issues: write
+
+concurrency:
+  group: pipeline-pages
+  cancel-in-progress: false
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configurar uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Sincronizar ambiente Python
+        run: uv sync --frozen
+
+      - name: Lint
+        run: |
+          uv run ruff check .
+          uv run ruff format --check .
+
+      - name: Testes
+        run: uv run pytest
+
+      - name: Baixar dados da SSP-SP
+        if: github.event_name != 'push'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [ "${{ inputs.backfill }}" = "true" ]; then
+            uv run datacrime download --backfill --force --reportar-issue
+          else
+            uv run datacrime download --reportar-issue
+          fi
+
+      - name: Executar ETL e validações
+        if: github.event_name != 'push'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if ! compgen -G ".cache/ssp/SPDadosCriminais_*.xlsx" >/dev/null; then
+            echo "Nenhum XLSX novo/alterado baixado; ETL não será executado."
+            exit 0
+          fi
+          DATA="${{ inputs.data_extracao }}"
+          if [ -z "$DATA" ]; then
+            DATA="$(date -u +%F)"
+          fi
+          uv run datacrime etl --data-extracao "$DATA" --reportar-issue
+
+      - name: Gerar heartbeat
+        if: github.event_name != 'push'
+        run: uv run datacrime heartbeat
+
+      - name: Commitar dados e metadados
+        if: github.event_name != 'push'
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data data/estado.json
+          if git diff --cached --quiet; then
+            echo "Sem alterações em dados/metadados."
+          else
+            git commit -m "chore(dados): atualiza dados e metadados"
+            git push
+          fi
+
+      - name: Configurar Node
+        if: hashFiles('package.json') != ''
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Build estático
+        if: hashFiles('package.json') != ''
+        run: |
+          npm ci
+          npm run build
+
+      - name: Verificar artefato do site
+        id: site
+        run: |
+          if [ -f public/index.html ]; then
+            echo "existe=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "existe=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Configurar GitHub Pages
+        if: steps.site.outputs.existe == 'true'
+        uses: actions/configure-pages@v5
+
+      - name: Upload do artefato do Pages
+        if: steps.site.outputs.existe == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+      - name: Deploy no GitHub Pages
+        id: deployment
+        if: steps.site.outputs.existe == 'true'
+        uses: actions/deploy-pages@v4

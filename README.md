@@ -134,8 +134,26 @@ referência e a execução do CLI.
   metadados (#11/#12).
 - `public/data/heartbeat.json` — última execução bem-sucedida do workflow (#43).
 
+## Automação (GitHub Actions)
+
+O workflow `.github/workflows/pipeline.yml` roda em:
+
+- `schedule`: segunda-feira 12:17 UTC (09:17 de Brasília);
+- `workflow_dispatch`: com opções `backfill` (baixa todos os anos com
+  `--force` e reprocessa) e `data_extracao`;
+- `push` na `main`: lint, testes, build estático (quando houver `package.json`)
+  e deploy no GitHub Pages (quando existir `public/index.html`).
+
+Permissões: `contents: write`, `pages: write`, `id-token: write` e
+`issues: write` (apenas para abertura de issue de anomalia). Em execuções
+agendadas/manuais, o workflow baixa apenas anos novos/alterados, executa
+ETL/validações, grava `public/data/heartbeat.json`, commita dados/metadados
+com o bot e publica o Pages no mesmo job. Anomalias críticas ou alteração de
+ano histórico falham o job e abrem issue com resumo agregado; a publicação é
+bloqueada. O deploy só é executado quando o site estático existe (`public/index.html`).
+
 ## Próximos passos
 
-Validações de anomalias (#14), testes de privacidade adicionais (#12/#16),
-workflow semanal/backfill (#13) e operação (#43+) serão adicionados nas issues
-seguintes.
+Fase 2 — MVP do site (#17–#26): front-end Vite/React/TypeScript/Tailwind,
+mapas, filtros, privacidade na UI e deploy completo. Operação e lançamento
+(#41–#47) entram em seguida.

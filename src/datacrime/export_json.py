@@ -241,15 +241,57 @@ def _write_json(path: Path, payload: Any, *, compact: bool) -> None:
     temporal.replace(path)
 
 
+def _merge_indice_existente(
+    indice: dict[str, Any],
+    existente: dict[str, Any],
+    references: ReferenceData,
+) -> dict[str, Any]:
+    """Preserva anos públicos já gerados que não vieram na execução atual."""
+    anos_existentes = dict(existente.get("anos") or {})
+    anos_novos = dict(indice.get("anos") or {})
+    combinados = {**anos_existentes, **anos_novos}
+    anos_ordenados = sorted(combinados, key=int)
+    if not anos_ordenados:
+        return indice
+    qualidade = dict(existente.get("qualidadePorArquivo") or {})
+    qualidade.update(indice.get("qualidadePorArquivo") or {})
+    inicio = min(
+        existente.get("cobertura", {}).get("inicio") or indice["cobertura"]["inicio"],
+        indice["cobertura"]["inicio"],
+    )
+    fim = max(combinados[ano].get("fim", indice["cobertura"]["fim"]) for ano in anos_ordenados)
+    preliminar = any(bool(combinados[ano].get("preliminar")) for ano in anos_ordenados)
+    indice = dict(indice)
+    indice["anos"] = {ano: combinados[ano] for ano in anos_ordenados}
+    indice["cobertura"] = {
+        **indice["cobertura"],
+        "inicio": inicio,
+        "fim": fim,
+        "ultimoDiaDisponivel": fim,
+        "anos": anos_ordenados,
+        "preliminar": preliminar,
+        "ultimoAno": int(anos_ordenados[-1]),
+    }
+    indice["qualidadePorArquivo"] = qualidade
+    validate_index(indice, references)
+    return indice
+
+
 def write_public_data(
     result: ETLResult,
     *,
     references: ReferenceData | None = None,
     output_dir: Path = PUBLIC_DATA_DIR,
+    merge_existing: bool = False,
 ) -> tuple[dict[int, dict[str, Any]], dict[str, Any]]:
     refs = references or load_references()
     documentos, indice = build_public_data(result, references=refs)
+    indice_path = output_dir / "indice.json"
+    if merge_existing and indice_path.is_file():
+        existente = json.loads(indice_path.read_text(encoding="utf-8"))
+        if isinstance(existente, dict):
+            indice = _merge_indice_existente(indice, existente, refs)
     for ano, documento in documentos.items():
         _write_json(output_dir / f"{ano}.json", documento, compact=True)
-    _write_json(output_dir / "indice.json", indice, compact=False)
+    _write_json(indice_path, indice, compact=False)
     return documentos, indice

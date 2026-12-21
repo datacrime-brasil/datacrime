@@ -149,6 +149,42 @@ def test_write_public_data_grava_json_valido(
     assert indice["cobertura"]["fim"] == "2026-10-31"
 
 
+def test_write_public_data_preserva_anos_existentes(
+    tmp_path: Path,
+    frame_2022: pl.DataFrame,
+    frame_2026: pl.DataFrame,
+    references: ReferenceData,
+    polygon: BaseGeometry,
+) -> None:
+    result_2022 = run_etl(
+        {2022: frame_2022},
+        data_extracao=DATA_EXTRACAO,
+        references=references,
+        polygon=polygon,
+    )
+    write_public_data(result_2022, references=references, output_dir=tmp_path)
+    assert (tmp_path / "2022.json").is_file()
+    assert not (tmp_path / "2026.json").exists()
+
+    result_2026 = run_etl(
+        {2026: frame_2026},
+        data_extracao=DATA_EXTRACAO,
+        references=references,
+        polygon=polygon,
+    )
+    _, indice = write_public_data(
+        result_2026,
+        references=references,
+        output_dir=tmp_path,
+        merge_existing=True,
+    )
+    assert (tmp_path / "2022.json").is_file()
+    assert (tmp_path / "2026.json").is_file()
+    assert indice["cobertura"]["anos"] == ["2022", "2023", "2026"]
+    assert indice["cobertura"]["fim"] == "2026-10-31"
+    assert set(indice["qualidadePorArquivo"]) == {"2022", "2026"}
+
+
 def test_cli_etl_gera_arquivos_a_partir_de_xlsx(tmp_path) -> None:
     import xlsxwriter
 

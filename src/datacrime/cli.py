@@ -16,6 +16,8 @@ from datacrime.config import (
     BAIRROS_PATH,
     DICIONARIO_PATH,
     ESTADO_PATH,
+    HEARTBEAT_PATH,
+    INDICE_PATH,
     POLITICA_PRIVACIDADE_PATH,
     PRIMEIRO_ANO,
     PUBLIC_DATA_DIR,
@@ -78,6 +80,28 @@ def build_parser() -> argparse.ArgumentParser:
         type=Path,
         default=RAW_DATA_DIR,
         help="Diretório local dos XLSX brutos (padrão: .cache/ssp).",
+    )
+    download.add_argument(
+        "--reportar-issue",
+        action="store_true",
+        help="Em revisão manual de ano histórico, abrir issue no GitHub.",
+    )
+
+    heartbeat = subparsers.add_parser(
+        "heartbeat",
+        help="Grava public/data/heartbeat.json com a última execução bem-sucedida.",
+    )
+    heartbeat.add_argument(
+        "--index",
+        type=Path,
+        default=INDICE_PATH,
+        help="Caminho alternativo do indice.json.",
+    )
+    heartbeat.add_argument(
+        "--output",
+        type=Path,
+        default=HEARTBEAT_PATH,
+        help="Caminho de saída do heartbeat.json.",
     )
 
     etl = subparsers.add_parser(
@@ -166,15 +190,40 @@ def download_command(args: argparse.Namespace) -> int:
         allow_historical_change=args.permitir_historico,
     )
     requires_review = False
+    review_outcomes = []
     for outcome in outcomes:
         print(f"{outcome.ano}: {outcome.status} ({outcome.url})")
         if outcome.status == "manual_review":
             requires_review = True
+            review_outcomes.append(outcome)
             print(
                 f"AVISO: ano histórico {outcome.ano} mudou na SSP; revisão manual "
                 "necessária antes de sobrescrever os dados publicados.",
                 file=sys.stderr,
             )
+    if requires_review:
+        from datacrime.validations import Anomaly, ValidationReport
+
+        report = ValidationReport(
+            anomalias=[
+                Anomaly(
+                    codigo="ano_historico_alterado",
+                    severidade="critica",
+                    mensagem=(
+                        f"Arquivo do ano histórico {outcome.ano} mudou na SSP e está "
+                        "pendente de revisão manual antes de publicar"
+                    ),
+                    metricas={
+                        "ano": outcome.ano,
+                        "etag": outcome.etag,
+                        "lastModified": outcome.last_modified,
+                        "tamanho": outcome.tamanho,
+                    },
+                )
+                for outcome in review_outcomes
+            ]
+        )
+        _report_critical(report, args, date.today())
     return 2 if requires_review else 0
 
 
@@ -268,12 +317,26 @@ def etl_command(args: argparse.Namespace) -> int:
         print(report.resumo())
 
     documentos, indice = write_public_data(
-        result, references=references, output_dir=args.output_dir
+        result,
+        references=references,
+        output_dir=args.output_dir,
+        merge_existing=True,
     )
     print(
         f"ETL concluído: {len(documentos)} ano(s) gerado(s) "
         f"({', '.join(str(ano) for ano in sorted(documentos))}); "
         f"cobertura até {indice['cobertura']['fim']}; saída em {args.output_dir}"
+    )
+    return 0
+
+
+def heartbeat_command(args: argparse.Namespace) -> int:
+    from datacrime.heartbeat import write_heartbeat
+
+    heartbeat = write_heartbeat(index_path=args.index, output_path=args.output)
+    print(
+        f"Heartbeat gravado em {args.output} "
+        f"(status={heartbeat['status']}, ultimoDia={heartbeat['ultimoDiaDisponivel']})"
     )
     return 0
 
@@ -288,6 +351,8 @@ def main(argv: list[str] | None = None) -> int:
         return download_command(args)
     if args.command == "etl":
         return etl_command(args)
+    if args.command == "heartbeat":
+        return heartbeat_command(args)
 
     parser.print_help()
     return 0
