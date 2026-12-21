@@ -44,6 +44,9 @@ def test_workflow_etapas_principais() -> None:
         "datacrime heartbeat",
         "actions/upload-pages-artifact@v3",
         "actions/deploy-pages@v4",
+        "npm ci",
+        "npm run build",
+        "web/dist",
         "git commit",
         "git push",
     ):

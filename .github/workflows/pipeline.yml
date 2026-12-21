@@ -100,22 +100,27 @@ jobs:
           fi
 
       - name: Configurar Node
-        if: hashFiles('package.json') != ''
+        if: hashFiles('web/package.json') != ''
         uses: actions/setup-node@v4
         with:
           node-version: "22"
 
       - name: Build estático
-        if: hashFiles('package.json') != ''
+        if: hashFiles('web/package.json') != ''
         run: |
+          cd web
           npm ci
           npm run build
 
       - name: Verificar artefato do site
         id: site
         run: |
-          if [ -f public/index.html ]; then
+          if [ -f web/dist/index.html ]; then
             echo "existe=true" >> "$GITHUB_OUTPUT"
+            echo "caminho=web/dist" >> "$GITHUB_OUTPUT"
+          elif [ -f public/index.html ]; then
+            echo "existe=true" >> "$GITHUB_OUTPUT"
+            echo "caminho=public" >> "$GITHUB_OUTPUT"
           else
             echo "existe=false" >> "$GITHUB_OUTPUT"
           fi
@@ -128,7 +133,7 @@ jobs:
         if: steps.site.outputs.existe == 'true'
         uses: actions/upload-pages-artifact@v3
         with:
-          path: public
+          path: ${{ steps.site.outputs.caminho }}
 
       - name: Deploy no GitHub Pages
         id: deployment
