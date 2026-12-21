@@ -134,6 +134,26 @@ referência e a execução do CLI.
   metadados (#11/#12).
 - `public/data/heartbeat.json` — última execução bem-sucedida do workflow (#43).
 
+## Front-end (Fase 2 — MVP)
+
+O site estático fica em [`web/`](web/README.md) (Vite + React + TypeScript +
+Tailwind + React Aria + Radix + MapLibre GL JS + H3). Comandos:
+
+```bash
+cd web
+npm ci
+npm run dev
+npm test
+npm run lint
+npm run build   # gera web/dist/ com cópia de public/
+```
+
+O front-end consome apenas `public/data/indice.json` e `public/data/AAAA.json`
+gerados pelo ETL; sem esses arquivos ele mostra estado de erro orientado a
+dados. A agregação ocorre no cliente por período, com cache por ano e filtros
+defensivos de privacidade (limiares 5/10 e sem reconstrução de suprimidos).
+Detalhes em [`web/README.md`](web/README.md).
+
 ## Automação (GitHub Actions)
 
 O workflow `.github/workflows/pipeline.yml` roda em:
@@ -154,6 +174,7 @@ bloqueada. O deploy só é executado quando o site estático existe (`public/ind
 
 ## Próximos passos
 
-Fase 2 — MVP do site (#17–#26): front-end Vite/React/TypeScript/Tailwind,
-mapas, filtros, privacidade na UI e deploy completo. Operação e lançamento
-(#41–#47) entram em seguida.
+Validar o workflow em execução real após o push (#13/#16) e configurar o
+GitHub Pages/domínio (#26/#46). Depois, Fase 3 (#27–#33: ranking de bairros
+expandido, comparações, taxas do IBGE, CSV e metodologia) e Fase 4/5
+(qualidade, testes E2E, acessibilidade, operação e lançamento).

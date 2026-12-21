@@ -1,0 +1,44 @@
+@import 'tailwindcss';
+
+:root {
+  color-scheme: light;
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    'Helvetica Neue',
+    Arial,
+    sans-serif;
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  min-width: 360px;
+}
+
+button,
+select,
+input {
+  font: inherit;
+}
+
+.focus-ring {
+  @apply rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700;
+}
+
+.touch-target {
+  @apply inline-flex min-h-11 min-w-11 items-center justify-center;
+}
+
+.map-legend-swatch {
+  @apply inline-block h-3 w-3 rounded-sm border border-slate-500;
+}
