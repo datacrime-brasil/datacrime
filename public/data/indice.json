@@ -1,0 +1,1322 @@
+{
+  "versao": 1,
+  "dataExtracao": "2026-12-21",
+  "diaZero": "2022-01-01",
+  "municipio": {
+    "ibge": "3548906",
+    "nome": "São Carlos"
+  },
+  "fonte": {
+    "nome": "SSP-SP",
+    "urlTemplate": "https://www.ssp.sp.gov.br/assets/estatistica/transparencia/spDados/SPDadosCriminais_{ano}.xlsx"
+  },
+  "cobertura": {
+    "inicio": "2022-01-01",
+    "fim": "2026-10-31",
+    "ultimoDiaDisponivel": "2026-10-31",
+    "anos": [
+      "2022",
+      "2023",
+      "2024",
+      "2025",
+      "2026"
+    ],
+    "preliminar": true,
+    "ultimoAno": 2026
+  },
+  "anos": {
+    "2022": {
+      "arquivo": "2022.json",
+      "inicio": "2022-01-01",
+      "fim": "2022-12-31",
+      "completo": true,
+      "preliminar": false
+    },
+    "2023": {
+      "arquivo": "2023.json",
+      "inicio": "2023-01-01",
+      "fim": "2023-12-31",
+      "completo": true,
+      "preliminar": false
+    },
+    "2024": {
+      "arquivo": "2024.json",
+      "inicio": "2024-01-01",
+      "fim": "2024-12-31",
+      "completo": true,
+      "preliminar": false
+    },
+    "2025": {
+      "arquivo": "2025.json",
+      "inicio": "2025-01-01",
+      "fim": "2025-12-31",
+      "completo": true,
+      "preliminar": false
+    },
+    "2026": {
+      "arquivo": "2026.json",
+      "inicio": "2026-01-01",
+      "fim": "2026-10-31",
+      "completo": false,
+      "preliminar": true
+    }
+  },
+  "politicaPrivacidadeVersao": 2,
+  "limiares": {
+    "celula": 5,
+    "bairro": 5,
+    "categoriaSensivel": 10
+  },
+  "categorias": [
+    {
+      "id": "furtos",
+      "nome": "Furtos",
+      "sensivel": false
+    },
+    {
+      "id": "roubos",
+      "nome": "Roubos",
+      "sensivel": false
+    },
+    {
+      "id": "contra_pessoa",
+      "nome": "Contra a pessoa",
+      "sensivel": false
+    },
+    {
+      "id": "transito",
+      "nome": "Trânsito",
+      "sensivel": false
+    },
+    {
+      "id": "drogas",
+      "nome": "Drogas",
+      "sensivel": false
+    },
+    {
+      "id": "armas",
+      "nome": "Armas",
+      "sensivel": false
+    },
+    {
+      "id": "crimes_sexuais",
+      "nome": "Crimes sexuais",
+      "sensivel": true
+    },
+    {
+      "id": "homicidios",
+      "nome": "Homicídios e tentativas",
+      "sensivel": true
+    },
+    {
+      "id": "latrocinio",
+      "nome": "Latrocínio",
+      "sensivel": true
+    },
+    {
+      "id": "violencia_domestica",
+      "nome": "Violência doméstica",
+      "sensivel": true
+    },
+    {
+      "id": "extorsao_sequestro",
+      "nome": "Extorsão mediante sequestro",
+      "sensivel": true
+    },
+    {
+      "id": "nao_classificado",
+      "nome": "Não classificado",
+      "sensivel": true
+    }
+  ],
+  "tiposLocal": [
+    {
+      "id": "via_publica",
+      "nome": "Via Pública"
+    },
+    {
+      "id": "residencia",
+      "nome": "Residência"
+    },
+    {
+      "id": "outros",
+      "nome": "Outros"
+    },
+    {
+      "id": "comercio_servicos",
+      "nome": "Comércio e Serviços"
+    },
+    {
+      "id": "area_nao_ocupada",
+      "nome": "Area não Ocupada"
+    },
+    {
+      "id": "condominio_residencial",
+      "nome": "Condomínio Residencial"
+    },
+    {
+      "id": "estabelecimento_ensino",
+      "nome": "Estabelecimento de Ensino"
+    },
+    {
+      "id": "unidade_rural",
+      "nome": "Unidade Rural"
+    },
+    {
+      "id": "restaurante_afins",
+      "nome": "Restaurante e Afins"
+    },
+    {
+      "id": "lazer_recreacao",
+      "nome": "Lazer e Recreação"
+    },
+    {
+      "id": "estacionamento_garagem",
+      "nome": "Estacionamento/Garagem"
+    },
+    {
+      "id": "saude",
+      "nome": "Saúde"
+    },
+    {
+      "id": "rodovia_estrada",
+      "nome": "Rodovia/Estrada"
+    },
+    {
+      "id": "centro_comercial_empresarial",
+      "nome": "Centro Comercial/Empresarial"
+    },
+    {
+      "id": "condominio_comercial",
+      "nome": "Condomínio Comercial"
+    },
+    {
+      "id": "terminal_estacao",
+      "nome": "Terminal/Estação"
+    },
+    {
+      "id": "entidade_assistencial",
+      "nome": "Entidade Assistencial"
+    },
+    {
+      "id": "shopping_center",
+      "nome": "Shopping Center"
+    },
+    {
+      "id": "estabelecimento_bancario",
+      "nome": "Estabelecimento Bancário"
+    },
+    {
+      "id": "escritorio",
+      "nome": "Escritório"
+    },
+    {
+      "id": "templo_afins",
+      "nome": "Templo e Afins"
+    },
+    {
+      "id": "reparticao_publica",
+      "nome": "Repartição Pública"
+    },
+    {
+      "id": "servicos_bens_publicos",
+      "nome": "Serviços e Bens Públicos"
+    },
+    {
+      "id": "local_clandestino_ilegal",
+      "nome": "Local Clandestino/Ilegal"
+    },
+    {
+      "id": "hospedagem",
+      "nome": "Hospedagem"
+    },
+    {
+      "id": "estabelecimento_industrial",
+      "nome": "Estabelecimento Industrial"
+    },
+    {
+      "id": "favela",
+      "nome": "Favela"
+    },
+    {
+      "id": "internet",
+      "nome": "Internet"
+    },
+    {
+      "id": "estabelecimento_prisional",
+      "nome": "Estabelecimento Prisional"
+    },
+    {
+      "id": "ferroviario",
+      "nome": "Ferroviário"
+    },
+    {
+      "id": "nao_classificado",
+      "nome": "Não classificado"
+    }
+  ],
+  "bairros": [
+    {
+      "id": "arace_santo_antonio_i",
+      "nome": "Aracê de Santo Antônio I"
+    },
+    {
+      "id": "arace_santo_antonio_ii",
+      "nome": "Aracê de Santo Antônio II"
+    },
+    {
+      "id": "arace_santo_antonio_iii",
+      "nome": "Aracê de Santo Antônio III"
+    },
+    {
+      "id": "arnon_melo_sao_carlos_v",
+      "nome": "Arnon de Melo (São Carlos V)"
+    },
+    {
+      "id": "azulville_i",
+      "nome": "Azulville I"
+    },
+    {
+      "id": "azulville_ii",
+      "nome": "Azulville II"
+    },
+    {
+      "id": "bela_vista_sao_carlense",
+      "nome": "Bela Vista São-Carlense"
+    },
+    {
+      "id": "ceat",
+      "nome": "CEAT"
+    },
+    {
+      "id": "cidade_jardim",
+      "nome": "CIdade Jardim"
+    },
+    {
+      "id": "centreville",
+      "nome": "Centreville"
+    },
+    {
+      "id": "centro",
+      "nome": "Centro"
+    },
+    {
+      "id": "chacara_bataglia",
+      "nome": "Chácara Bataglia"
+    },
+    {
+      "id": "chacara_casale",
+      "nome": "Chácara Casale"
+    },
+    {
+      "id": "chacara_ferradura",
+      "nome": "Chácara Ferradura"
+    },
+    {
+      "id": "chacara_leila",
+      "nome": "Chácara Leila"
+    },
+    {
+      "id": "chacara_paraiso",
+      "nome": "Chácara Paraíso"
+    },
+    {
+      "id": "chacara_parolo",
+      "nome": "Chácara Parolo"
+    },
+    {
+      "id": "chacara_parque_club",
+      "nome": "Chácara Parque Club"
+    },
+    {
+      "id": "chacara_sao_caetano",
+      "nome": "Chácara São Caetano"
+    },
+    {
+      "id": "chacara_sao_joao",
+      "nome": "Chácara São João"
+    },
+    {
+      "id": "chacara_flores",
+      "nome": "Chácara das Flores"
+    },
+    {
+      "id": "chacaras_recreio_monte_carlo",
+      "nome": "Chácaras de Recreio Monte Carlo"
+    },
+    {
+      "id": "cidade_aracy",
+      "nome": "Cidade Aracy"
+    },
+    {
+      "id": "cidade_aracy_ii",
+      "nome": "Cidade Aracy II"
+    },
+    {
+      "id": "cidade_universitaria",
+      "nome": "Cidade Universitária"
+    },
+    {
+      "id": "condominio_parque_residencial_damha_i",
+      "nome": "Condomínio Parque Residencial Damha I"
+    },
+    {
+      "id": "condominio_parque_residencial_damha_ii",
+      "nome": "Condomínio Parque Residencial Damha II"
+    },
+    {
+      "id": "condominio_residencial_montreal",
+      "nome": "Condomínio Residencial Montreal"
+    },
+    {
+      "id": "condominio_residencial_quebec",
+      "nome": "Condomínio Residencial Quebec"
+    },
+    {
+      "id": "condominio_residencial_village_sao_carlos_iv",
+      "nome": "Condomínio Residencial Village São Carlos IV"
+    },
+    {
+      "id": "conjunto_habitacional_doutor_romeu_santini",
+      "nome": "Conjunto Habitacional Doutor Romeu Santini"
+    },
+    {
+      "id": "conjunto_habitacional_jardim_bicao",
+      "nome": "Conjunto Habitacional Jardim Bicão"
+    },
+    {
+      "id": "conjunto_habitacional_santa_angelina",
+      "nome": "Conjunto Habitacional Santa Angelina"
+    },
+    {
+      "id": "conjunto_habitacional_sao_carlos",
+      "nome": "Conjunto Habitacional São Carlos"
+    },
+    {
+      "id": "conjunto_habitacional_waldomiro_lobbe_sobrinho",
+      "nome": "Conjunto Habitacional Waldomiro Lobbe Sobrinho"
+    },
+    {
+      "id": "damha_iv",
+      "nome": "Damha IV"
+    },
+    {
+      "id": "distrito_industrial",
+      "nome": "Distrito Industrial"
+    },
+    {
+      "id": "distrito_industrial_miguel_abdelnur",
+      "nome": "Distrito Industrial Miguel Abdelnur"
+    },
+    {
+      "id": "dom_constantino_amstalden",
+      "nome": "Dom Constantino Amstalden"
+    },
+    {
+      "id": "eduardo_abdelnur",
+      "nome": "Eduardo Abdelnur"
+    },
+    {
+      "id": "encontro_valparaiso_i",
+      "nome": "Encontro Valparaíso I"
+    },
+    {
+      "id": "estancia_balnearia_concordia",
+      "nome": "Estância Balneária Concórdia"
+    },
+    {
+      "id": "estancia_balnearia_concordia_prolongamento",
+      "nome": "Estância Balneária Concórdia Prolongamento"
+    },
+    {
+      "id": "jardim_acapulco",
+      "nome": "Jardim Acapulco"
+    },
+    {
+      "id": "jardim_alvorada",
+      "nome": "Jardim Alvorada"
+    },
+    {
+      "id": "jardim_araucaria",
+      "nome": "Jardim Araucária"
+    },
+    {
+      "id": "jardim_bandeirantes",
+      "nome": "Jardim Bandeirantes"
+    },
+    {
+      "id": "jardim_beatriz",
+      "nome": "Jardim Beatriz"
+    },
+    {
+      "id": "jardim_bethania",
+      "nome": "Jardim Bethania"
+    },
+    {
+      "id": "jardim_bicao",
+      "nome": "Jardim Bicão"
+    },
+    {
+      "id": "jardim_botafogo",
+      "nome": "Jardim Botafogo"
+    },
+    {
+      "id": "jardim_brasil",
+      "nome": "Jardim Brasil"
+    },
+    {
+      "id": "jardim_cardinali",
+      "nome": "Jardim Cardinali"
+    },
+    {
+      "id": "jardim_centenario",
+      "nome": "Jardim Centenário"
+    },
+    {
+      "id": "jardim_citelli",
+      "nome": "Jardim Citelli"
+    },
+    {
+      "id": "jardim_cruzeiro_sul",
+      "nome": "Jardim Cruzeiro do Sul"
+    },
+    {
+      "id": "jardim_cresci",
+      "nome": "Jardim De Cresci"
+    },
+    {
+      "id": "jardim_dona_francisca",
+      "nome": "Jardim Dona Francisca"
+    },
+    {
+      "id": "jardim_embare",
+      "nome": "Jardim Embaré"
+    },
+    {
+      "id": "jardim_gibertoni",
+      "nome": "Jardim Gibertoni"
+    },
+    {
+      "id": "jardim_gonzaga",
+      "nome": "Jardim Gonzaga"
+    },
+    {
+      "id": "jardim_guanabara",
+      "nome": "Jardim Guanabara"
+    },
+    {
+      "id": "jardim_hikare",
+      "nome": "Jardim Hikare"
+    },
+    {
+      "id": "jardim_hikari",
+      "nome": "Jardim Hikari"
+    },
+    {
+      "id": "jardim_industrial_joao_leopoldino",
+      "nome": "Jardim Industrial João Leopoldino"
+    },
+    {
+      "id": "jardim_ipanema",
+      "nome": "Jardim Ipanema"
+    },
+    {
+      "id": "jardim_itarare",
+      "nome": "Jardim Itararé"
+    },
+    {
+      "id": "jardim_jacobucci",
+      "nome": "Jardim Jacobucci"
+    },
+    {
+      "id": "jardim_jockey_clube",
+      "nome": "Jardim Jóckey Clube"
+    },
+    {
+      "id": "jardim_lutfalla",
+      "nome": "Jardim Lutfalla"
+    },
+    {
+      "id": "jardim_macarengo",
+      "nome": "Jardim Macarengo"
+    },
+    {
+      "id": "jardim_maracana",
+      "nome": "Jardim Maracanã"
+    },
+    {
+      "id": "jardim_maria_alice",
+      "nome": "Jardim Maria Alice"
+    },
+    {
+      "id": "jardim_martinelli",
+      "nome": "Jardim Martinelli"
+    },
+    {
+      "id": "jardim_medeiros",
+      "nome": "Jardim Medeiros"
+    },
+    {
+      "id": "jardim_mercedes",
+      "nome": "Jardim Mercedes"
+    },
+    {
+      "id": "jardim_munique",
+      "nome": "Jardim Munique"
+    },
+    {
+      "id": "jardim_nossa_senhora_aparecida",
+      "nome": "Jardim Nossa Senhora Aparecida"
+    },
+    {
+      "id": "jardim_nova_santa_paula",
+      "nome": "Jardim Nova Santa Paula"
+    },
+    {
+      "id": "jardim_nova_sao_carlos",
+      "nome": "Jardim Nova São Carlos"
+    },
+    {
+      "id": "jardim_nova_sao_carlos_prolongamento",
+      "nome": "Jardim Nova São Carlos Prolongamento"
+    },
+    {
+      "id": "jardim_novo_horizonte",
+      "nome": "Jardim Novo Horizonte"
+    },
+    {
+      "id": "jardim_pacaembu",
+      "nome": "Jardim Pacaembu"
+    },
+    {
+      "id": "jardim_paraiso",
+      "nome": "Jardim Paraíso"
+    },
+    {
+      "id": "jardim_paulista",
+      "nome": "Jardim Paulista"
+    },
+    {
+      "id": "jardim_paulistano",
+      "nome": "Jardim Paulistano"
+    },
+    {
+      "id": "jardim_real",
+      "nome": "Jardim Real"
+    },
+    {
+      "id": "jardim_ricetti",
+      "nome": "Jardim Ricetti"
+    },
+    {
+      "id": "jardim_santa_helena",
+      "nome": "Jardim Santa Helena"
+    },
+    {
+      "id": "jardim_santa_julia",
+      "nome": "Jardim Santa Júlia"
+    },
+    {
+      "id": "jardim_santa_maria_i",
+      "nome": "Jardim Santa Maria I"
+    },
+    {
+      "id": "jardim_santa_maria_ii",
+      "nome": "Jardim Santa Maria II"
+    },
+    {
+      "id": "jardim_santa_paula",
+      "nome": "Jardim Santa Paula"
+    },
+    {
+      "id": "jardim_santa_paula_prolongamento",
+      "nome": "Jardim Santa Paula (Prolongamento)"
+    },
+    {
+      "id": "jardim_santa_tereza",
+      "nome": "Jardim Santa Tereza"
+    },
+    {
+      "id": "jardim_social_antenor_garcia",
+      "nome": "Jardim Social Antenor Garcia"
+    },
+    {
+      "id": "jardim_social_belvedere",
+      "nome": "Jardim Social Belvedere"
+    },
+    {
+      "id": "jardim_social_presidente_collor",
+      "nome": "Jardim Social Presidente Collor"
+    },
+    {
+      "id": "jardim_sao_carlos",
+      "nome": "Jardim São Carlos"
+    },
+    {
+      "id": "jardim_sao_carlos_5",
+      "nome": "Jardim São Carlos 5"
+    },
+    {
+      "id": "jardim_sao_joao_batista",
+      "nome": "Jardim São João Batista"
+    },
+    {
+      "id": "jardim_sao_paulo",
+      "nome": "Jardim São Paulo"
+    },
+    {
+      "id": "jardim_sao_rafael",
+      "nome": "Jardim São Rafael"
+    },
+    {
+      "id": "jardim_taiti",
+      "nome": "Jardim Taiti"
+    },
+    {
+      "id": "jardim_tangara",
+      "nome": "Jardim Tangará"
+    },
+    {
+      "id": "jardim_tangara_prolongamento",
+      "nome": "Jardim Tangará Prolongamento"
+    },
+    {
+      "id": "jardim_tijuca",
+      "nome": "Jardim Tijuca"
+    },
+    {
+      "id": "jardim_veneza",
+      "nome": "Jardim Veneza"
+    },
+    {
+      "id": "jardim_vista_alegre",
+      "nome": "Jardim Vista Alegre"
+    },
+    {
+      "id": "jardim_zavaglia",
+      "nome": "Jardim Zavaglia"
+    },
+    {
+      "id": "jardim_rosas",
+      "nome": "Jardim das Rosas"
+    },
+    {
+      "id": "jardim_torres",
+      "nome": "Jardim das Torres"
+    },
+    {
+      "id": "jardim_torres_prolongamento",
+      "nome": "Jardim das Torres Prolongamento"
+    },
+    {
+      "id": "jardim_bosque",
+      "nome": "Jardim do Bosque"
+    },
+    {
+      "id": "jardim_coqueiros",
+      "nome": "Jardim dos Coqueiros"
+    },
+    {
+      "id": "jardins_porto",
+      "nome": "Jardins do Porto"
+    },
+    {
+      "id": "jockey_club",
+      "nome": "Jockey Club"
+    },
+    {
+      "id": "loteamento_albertini",
+      "nome": "Loteamento Albertini"
+    },
+    {
+      "id": "loteamento_d_aquino",
+      "nome": "Loteamento D'Aquino"
+    },
+    {
+      "id": "loteamento_fiacao_tecidos_sao_carlos",
+      "nome": "Loteamento Fiação de Tecidos São Carlos"
+    },
+    {
+      "id": "loteamento_habitacional_sao_carlos_1",
+      "nome": "Loteamento Habitacional São Carlos 1"
+    },
+    {
+      "id": "loteamento_habitacional_sao_carlos_2",
+      "nome": "Loteamento Habitacional São Carlos 2"
+    },
+    {
+      "id": "loteamento_municipal_sao_carlos_3",
+      "nome": "Loteamento Municipal São Carlos 3"
+    },
+    {
+      "id": "loteamento_parque_lilases",
+      "nome": "Loteamento Parque dos Lilases"
+    },
+    {
+      "id": "loteamento_sao_carlos_clube",
+      "nome": "Loteamento São Carlos Clube"
+    },
+    {
+      "id": "mirante_bela_vista",
+      "nome": "Mirante da Bela Vista"
+    },
+    {
+      "id": "monjolinho",
+      "nome": "Monjolinho"
+    },
+    {
+      "id": "morada_deuses",
+      "nome": "Morada dos Deuses"
+    },
+    {
+      "id": "moradas_2",
+      "nome": "Moradas 2"
+    },
+    {
+      "id": "nucleo_residencial_castelo_branco",
+      "nome": "Nucleo Residencial Castelo Branco"
+    },
+    {
+      "id": "nucleo_residencial_castelo_branco_2",
+      "nome": "Núcleo Residencial Castelo Branco"
+    },
+    {
+      "id": "nucleo_residencial_sylvio_villari",
+      "nome": "Núcleo Residencial Sylvio Villari"
+    },
+    {
+      "id": "nucleo_residencial_silvio_vilari",
+      "nome": "Núcleo Residencial Sílvio Vilari"
+    },
+    {
+      "id": "parque_anhembi",
+      "nome": "Parque Anhembi"
+    },
+    {
+      "id": "parque_arnold_schmidt",
+      "nome": "Parque Arnold Schmidt"
+    },
+    {
+      "id": "parque_belvedere",
+      "nome": "Parque Belvedere"
+    },
+    {
+      "id": "parque_delta",
+      "nome": "Parque Delta"
+    },
+    {
+      "id": "parque_douradinho",
+      "nome": "Parque Douradinho"
+    },
+    {
+      "id": "parque_estancia_suica",
+      "nome": "Parque Estância Suiça"
+    },
+    {
+      "id": "parque_faber",
+      "nome": "Parque Faber"
+    },
+    {
+      "id": "parque_faber_i",
+      "nome": "Parque Faber I"
+    },
+    {
+      "id": "parque_faber_ii",
+      "nome": "Parque Faber II"
+    },
+    {
+      "id": "parque_fehr",
+      "nome": "Parque Fehr"
+    },
+    {
+      "id": "parque_iguatemi",
+      "nome": "Parque Iguatemi"
+    },
+    {
+      "id": "parque_industrial",
+      "nome": "Parque Industrial"
+    },
+    {
+      "id": "parque_itaipu",
+      "nome": "Parque Itaipu"
+    },
+    {
+      "id": "parque_novo_mundo",
+      "nome": "Parque Novo Mundo"
+    },
+    {
+      "id": "parque_paraiso",
+      "nome": "Parque Paraíso"
+    },
+    {
+      "id": "parque_primavera",
+      "nome": "Parque Primavera"
+    },
+    {
+      "id": "parque_residencial_maria_stella_faga",
+      "nome": "Parque Residencial Maria Stella Fagá"
+    },
+    {
+      "id": "parque_sabara",
+      "nome": "Parque Sabará"
+    },
+    {
+      "id": "parque_santa_felicia",
+      "nome": "Parque Santa Felícia"
+    },
+    {
+      "id": "parque_santa_felicia_jardim",
+      "nome": "Parque Santa Felícia Jardim"
+    },
+    {
+      "id": "parque_santa_marta",
+      "nome": "Parque Santa Marta"
+    },
+    {
+      "id": "parque_santa_monica",
+      "nome": "Parque Santa Mônica"
+    },
+    {
+      "id": "parque_sisi",
+      "nome": "Parque Sisi"
+    },
+    {
+      "id": "parque_sao_jose",
+      "nome": "Parque São José"
+    },
+    {
+      "id": "parque_sao_vicente_paula",
+      "nome": "Parque São Vicente de Paula"
+    },
+    {
+      "id": "parque_tecnologico",
+      "nome": "Parque Tecnológico"
+    },
+    {
+      "id": "parque_espraiado",
+      "nome": "Parque do Espraiado"
+    },
+    {
+      "id": "parque_flamboyants",
+      "nome": "Parque dos Flamboyants"
+    },
+    {
+      "id": "parque_passaros",
+      "nome": "Parque dos Pássaros"
+    },
+    {
+      "id": "parque_timburis",
+      "nome": "Parque dos Timburis"
+    },
+    {
+      "id": "planalto_paraiso",
+      "nome": "Planalto Paraíso"
+    },
+    {
+      "id": "planalto_verde",
+      "nome": "Planalto Verde"
+    },
+    {
+      "id": "portal_sol",
+      "nome": "Portal do Sol"
+    },
+    {
+      "id": "prolongamento_jardim_medeiros",
+      "nome": "Prolongamento Jardim Medeiros"
+    },
+    {
+      "id": "prolongamento_jardim_torres",
+      "nome": "Prolongamento do Jardim das Torres"
+    },
+    {
+      "id": "quinta_buritis",
+      "nome": "Quinta dos Buritis"
+    },
+    {
+      "id": "recreio_campestre",
+      "nome": "Recreio Campestre"
+    },
+    {
+      "id": "recreio_sao_judas_tadeu",
+      "nome": "Recreio São Judas Tadeu"
+    },
+    {
+      "id": "recreio_bandeirantes_ii",
+      "nome": "Recreio dos Bandeirantes II"
+    },
+    {
+      "id": "residencial_americo_alves_margarido",
+      "nome": "Residencial Américo Alves Margarido"
+    },
+    {
+      "id": "residencial_arcoville",
+      "nome": "Residencial Arcoville"
+    },
+    {
+      "id": "residencial_astolpho_luiz_prado",
+      "nome": "Residencial Astolpho Luiz do Prado"
+    },
+    {
+      "id": "residencial_deputado_jose_zavaglia",
+      "nome": "Residencial Deputado José Zavaglia"
+    },
+    {
+      "id": "residencial_ipe_mirim",
+      "nome": "Residencial Ipê-Mirim"
+    },
+    {
+      "id": "residencial_itamarati",
+      "nome": "Residencial Itamarati"
+    },
+    {
+      "id": "residencial_itamaraty",
+      "nome": "Residencial Itamaraty"
+    },
+    {
+      "id": "residencial_monsenhor_romeu_tortorelli",
+      "nome": "Residencial Monsenhor Romeu Tortorelli"
+    },
+    {
+      "id": "residencial_parati",
+      "nome": "Residencial Parati"
+    },
+    {
+      "id": "residencial_salto_monjolinho",
+      "nome": "Residencial Salto do Monjolinho"
+    },
+    {
+      "id": "residencial_vida_nova_sao_carlos",
+      "nome": "Residencial Vida Nova São Carlos"
+    },
+    {
+      "id": "samambaia_residencial",
+      "nome": "Samambaia Residencial"
+    },
+    {
+      "id": "santa_eudoxia",
+      "nome": "Santa Eudóxia"
+    },
+    {
+      "id": "solar_engenheiros",
+      "nome": "Solar dos Engenheiros"
+    },
+    {
+      "id": "swiss_park",
+      "nome": "Swiss Park"
+    },
+    {
+      "id": "swiss_park_residencial",
+      "nome": "Swiss Park Residencial"
+    },
+    {
+      "id": "sao_carlos_i",
+      "nome": "São Carlos I"
+    },
+    {
+      "id": "sao_carlos_ii",
+      "nome": "São Carlos II"
+    },
+    {
+      "id": "sao_carlos_iii",
+      "nome": "São Carlos III"
+    },
+    {
+      "id": "sao_carlos_science_park",
+      "nome": "São Carlos Science Park"
+    },
+    {
+      "id": "sao_carlos_viii",
+      "nome": "São Carlos VIII"
+    },
+    {
+      "id": "taba_yaci",
+      "nome": "Taba Yaci"
+    },
+    {
+      "id": "tibaia_sao_fernando",
+      "nome": "Tibaia de São Fernando"
+    },
+    {
+      "id": "tijuco_preto",
+      "nome": "Tijuco Preto"
+    },
+    {
+      "id": "tutoya_vale",
+      "nome": "Tutoya do Vale"
+    },
+    {
+      "id": "vale_santa_felicidade",
+      "nome": "Vale da Santa Felicidade"
+    },
+    {
+      "id": "vila_alpes",
+      "nome": "Vila Alpes"
+    },
+    {
+      "id": "vila_arnaldo",
+      "nome": "Vila Arnaldo"
+    },
+    {
+      "id": "vila_bela_vista",
+      "nome": "Vila Bela Vista"
+    },
+    {
+      "id": "vila_boa_vista",
+      "nome": "Vila Boa Vista"
+    },
+    {
+      "id": "vila_boa_vista_i",
+      "nome": "Vila Boa Vista I"
+    },
+    {
+      "id": "vila_boa_vista_ii",
+      "nome": "Vila Boa Vista II"
+    },
+    {
+      "id": "vila_boa_vista_iii",
+      "nome": "Vila Boa Vista III"
+    },
+    {
+      "id": "vila_brasilia",
+      "nome": "Vila Brasília"
+    },
+    {
+      "id": "vila_carmem",
+      "nome": "Vila Carmem"
+    },
+    {
+      "id": "vila_celina",
+      "nome": "Vila Celina"
+    },
+    {
+      "id": "vila_conceicao",
+      "nome": "Vila Conceição"
+    },
+    {
+      "id": "vila_costa_sol",
+      "nome": "Vila Costa do Sol"
+    },
+    {
+      "id": "vila_deriggi",
+      "nome": "Vila Deriggi"
+    },
+    {
+      "id": "vila_elisabeth",
+      "nome": "Vila Elisabeth"
+    },
+    {
+      "id": "vila_elizabeth",
+      "nome": "Vila Elizabeth"
+    },
+    {
+      "id": "vila_faria",
+      "nome": "Vila Faria"
+    },
+    {
+      "id": "vila_irene",
+      "nome": "Vila Irene"
+    },
+    {
+      "id": "vila_izabel",
+      "nome": "Vila Izabel"
+    },
+    {
+      "id": "vila_jacobucci",
+      "nome": "Vila Jacobucci"
+    },
+    {
+      "id": "vila_laura",
+      "nome": "Vila Laura"
+    },
+    {
+      "id": "vila_lutfalla",
+      "nome": "Vila Lutfalla"
+    },
+    {
+      "id": "vila_marcelino",
+      "nome": "Vila Marcelino"
+    },
+    {
+      "id": "vila_marigo",
+      "nome": "Vila Marigo"
+    },
+    {
+      "id": "vila_marina",
+      "nome": "Vila Marina"
+    },
+    {
+      "id": "vila_max",
+      "nome": "Vila Max"
+    },
+    {
+      "id": "vila_monte_carlo",
+      "nome": "Vila Monte Carlo"
+    },
+    {
+      "id": "vila_monteiro",
+      "nome": "Vila Monteiro"
+    },
+    {
+      "id": "vila_monteiro_gleba_i",
+      "nome": "Vila Monteiro Gleba I"
+    },
+    {
+      "id": "vila_morumbi",
+      "nome": "Vila Morumbi"
+    },
+    {
+      "id": "vila_nery",
+      "nome": "Vila Nery"
+    },
+    {
+      "id": "vila_nossa_senhora_fatima",
+      "nome": "Vila Nossa Senhora de Fátima"
+    },
+    {
+      "id": "vila_palmares",
+      "nome": "Vila Palmares"
+    },
+    {
+      "id": "vila_parque_industrial",
+      "nome": "Vila Parque Industrial"
+    },
+    {
+      "id": "vila_pelicano",
+      "nome": "Vila Pelicano"
+    },
+    {
+      "id": "vila_prado",
+      "nome": "Vila Prado"
+    },
+    {
+      "id": "vila_pureza",
+      "nome": "Vila Pureza"
+    },
+    {
+      "id": "vila_rancho_velho",
+      "nome": "Vila Rancho Velho"
+    },
+    {
+      "id": "vila_santa_isabel",
+      "nome": "Vila Santa Isabel"
+    },
+    {
+      "id": "vila_santa_madre_cabrini",
+      "nome": "Vila Santa Madre Cabrini"
+    },
+    {
+      "id": "vila_santo_antonio",
+      "nome": "Vila Santo Antônio"
+    },
+    {
+      "id": "vila_sao_gabriel",
+      "nome": "Vila São Gabriel"
+    },
+    {
+      "id": "vila_sao_gabriel_prolongamento",
+      "nome": "Vila São Gabriel Prolongamento"
+    },
+    {
+      "id": "vila_sao_jose",
+      "nome": "Vila São José"
+    },
+    {
+      "id": "vila_sonia",
+      "nome": "Vila Sônia"
+    },
+    {
+      "id": "vila_vista_alegre",
+      "nome": "Vila Vista Alegre"
+    },
+    {
+      "id": "zona_rural",
+      "nome": "Zona Rural"
+    },
+    {
+      "id": "agua_vermelha",
+      "nome": "Água Vermelha"
+    }
+  ],
+  "qualidadePorArquivo": {
+    "2022": {
+      "linhasOrigem": 1197973,
+      "linhasOutrasCidades": 1191969,
+      "linhasSaoCarlos": 6004,
+      "municipioCircunscricaoDivergente": 0,
+      "registrosSemData": 123,
+      "registrosForaCobertura": 90,
+      "registrosComCoordenadaValida": 3856,
+      "registrosSemCoordenadaValida": 2148,
+      "coordenadasAusentes": 457,
+      "coordenadasNaoNumericas": 0,
+      "coordenadasZero": 1553,
+      "coordenadasForaFaixa": 130,
+      "coordenadasForaMunicipio": 8,
+      "registrosBairroNaoClassificado": 632
+    },
+    "2023": {
+      "linhasOrigem": 1241911,
+      "linhasOutrasCidades": 1236262,
+      "linhasSaoCarlos": 5649,
+      "municipioCircunscricaoDivergente": 0,
+      "registrosSemData": 4,
+      "registrosForaCobertura": 16,
+      "registrosComCoordenadaValida": 3814,
+      "registrosSemCoordenadaValida": 1835,
+      "coordenadasAusentes": 476,
+      "coordenadasNaoNumericas": 0,
+      "coordenadasZero": 1359,
+      "coordenadasForaFaixa": 0,
+      "coordenadasForaMunicipio": 0,
+      "registrosBairroNaoClassificado": 400
+    },
+    "2024": {
+      "linhasOrigem": 1191814,
+      "linhasOutrasCidades": 1186483,
+      "linhasSaoCarlos": 5331,
+      "municipioCircunscricaoDivergente": 0,
+      "registrosSemData": 0,
+      "registrosForaCobertura": 15,
+      "registrosComCoordenadaValida": 3496,
+      "registrosSemCoordenadaValida": 1835,
+      "coordenadasAusentes": 493,
+      "coordenadasNaoNumericas": 0,
+      "coordenadasZero": 1341,
+      "coordenadasForaFaixa": 0,
+      "coordenadasForaMunicipio": 1,
+      "registrosBairroNaoClassificado": 290
+    },
+    "2025": {
+      "linhasOrigem": 1161132,
+      "linhasOutrasCidades": 1156148,
+      "linhasSaoCarlos": 4984,
+      "municipioCircunscricaoDivergente": 0,
+      "registrosSemData": 0,
+      "registrosForaCobertura": 3,
+      "registrosComCoordenadaValida": 3220,
+      "registrosSemCoordenadaValida": 1764,
+      "coordenadasAusentes": 358,
+      "coordenadasNaoNumericas": 0,
+      "coordenadasZero": 1399,
+      "coordenadasForaFaixa": 0,
+      "coordenadasForaMunicipio": 7,
+      "registrosBairroNaoClassificado": 264
+    },
+    "2026": {
+      "linhasOrigem": 910861,
+      "linhasOutrasCidades": 906920,
+      "linhasSaoCarlos": 3941,
+      "municipioCircunscricaoDivergente": 0,
+      "registrosSemData": 0,
+      "registrosForaCobertura": 5,
+      "registrosComCoordenadaValida": 2749,
+      "registrosSemCoordenadaValida": 1192,
+      "coordenadasAusentes": 16,
+      "coordenadasNaoNumericas": 36,
+      "coordenadasZero": 1133,
+      "coordenadasForaFaixa": 0,
+      "coordenadasForaMunicipio": 7,
+      "registrosBairroNaoClassificado": 153
+    }
+  }
+}

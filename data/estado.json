@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "atualizadoEm": "2026-12-21T00:00:00Z",
+  "atualizadoEm": "2026-12-21T21:05:59Z",
   "arquivos": {
     "2022": {
       "url": "https://www.ssp.sp.gov.br/assets/estatistica/transparencia/spDados/SPDadosCriminais_2022.xlsx",
@@ -8,7 +8,7 @@
       "lastModified": "Tue, 30 Jun 2026 13:29:04 GMT",
       "tamanho": 199282273,
       "sha256": "608399e58e40da0d8dbb30d73db62add1408b4f354191c12f629b108b8f7e810",
-      "extraidoEm": "2026-12-16T00:00:00Z",
+      "extraidoEm": "2026-12-21T21:04:51Z",
       "periodoCoberto": {
         "inicio": "2022-01-01",
         "fim": "2022-12-31"
@@ -20,7 +20,7 @@
       "lastModified": "Tue, 30 Jun 2026 12:48:58 GMT",
       "tamanho": 218413769,
       "sha256": "84c595a451251b3c532f4483a672134813e5ec3e224ca27db58ec4854ee801df",
-      "extraidoEm": "2026-12-16T00:00:00Z",
+      "extraidoEm": "2026-12-21T21:05:02Z",
       "periodoCoberto": {
         "inicio": "2023-01-01",
         "fim": "2023-12-31"
@@ -32,7 +32,7 @@
       "lastModified": "Tue, 30 Jun 2026 12:51:30 GMT",
       "tamanho": 197574881,
       "sha256": "b58715efaf1128c971fc5113b5a856cbb29e3e09ece8706e2eec1827fbf10d26",
-      "extraidoEm": "2026-12-16T00:00:00Z",
+      "extraidoEm": "2026-12-21T21:05:44Z",
       "periodoCoberto": {
         "inicio": "2024-01-01",
         "fim": "2024-12-31"
@@ -44,7 +44,7 @@
       "lastModified": "Tue, 30 Jun 2026 12:53:42 GMT",
       "tamanho": 195899014,
       "sha256": "4ab5b40229d245a0f50b65e74ea9e9b7750bbdb3bff7b02d961d78b9c4143d8c",
-      "extraidoEm": "2026-12-16T00:00:00Z",
+      "extraidoEm": "2026-12-21T21:05:52Z",
       "periodoCoberto": {
         "inicio": "2025-01-01",
         "fim": "2025-12-31"
@@ -56,7 +56,7 @@
       "lastModified": "Thu, 26 Nov 2026 18:24:44 GMT",
       "tamanho": 156001199,
       "sha256": "2277a07fa5cbb5051e6b4c1314b547ec31eef0dd1a5b4fb1d324c89e18f44f11",
-      "extraidoEm": "2026-12-16T00:00:00Z",
+      "extraidoEm": "2026-12-21T21:05:59Z",
       "periodoCoberto": {
         "inicio": "2026-01-01",
         "fim": "2026-12-31"
