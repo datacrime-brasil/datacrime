@@ -108,6 +108,11 @@ def build_parser() -> argparse.ArgumentParser:
         default=None,
         help="Data de extração ISO (AAAA-MM-DD) usada como limite de cobertura.",
     )
+    etl.add_argument(
+        "--reportar-issue",
+        action="store_true",
+        help="Em anomalia crítica, abrir issue no GitHub via GH_TOKEN/GITHUB_TOKEN.",
+    )
     return parser
 
 
@@ -173,12 +178,59 @@ def download_command(args: argparse.Namespace) -> int:
     return 2 if requires_review else 0
 
 
+def _workflow_url() -> str | None:
+    import os
+
+    server = os.environ.get("GITHUB_SERVER_URL")
+    repo = os.environ.get("GITHUB_REPOSITORY")
+    run_id = os.environ.get("GITHUB_RUN_ID")
+    if server and repo and run_id:
+        return f"{server}/{repo}/actions/runs/{run_id}"
+    return None
+
+
+def _report_critical(report, args: argparse.Namespace, data_extracao: date) -> None:
+    print(report.resumo(), file=sys.stderr)
+    if not getattr(args, "reportar_issue", False):
+        return
+    from datacrime.notifications import (
+        GitHubIssueClient,
+        ensure_anomaly_issue,
+        token_from_environment,
+    )
+
+    token = token_from_environment()
+    if not token:
+        print(
+            "AVISO: --reportar-issue solicitado, mas GH_TOKEN/GITHUB_TOKEN não está definido.",
+            file=sys.stderr,
+        )
+        return
+    try:
+        resultado = ensure_anomaly_issue(
+            report,
+            GitHubIssueClient(token),
+            data_extracao=data_extracao.isoformat(),
+            workflow_url=_workflow_url(),
+        )
+        print(f"Issue de anomalia: {resultado}", file=sys.stderr)
+    except Exception as exc:  # noqa: BLE001
+        print(f"AVISO: falha ao abrir issue de anomalia: {exc}", file=sys.stderr)
+
+
 def etl_command(args: argparse.Namespace) -> int:
     import re
 
     from datacrime.etl import read_ssp_xlsx, run_etl
     from datacrime.export_json import write_public_data
     from datacrime.reference import load_references
+    from datacrime.validations import (
+        SchemaValidationError,
+        ValidationReport,
+        build_report,
+        extract_historical_reviews,
+        load_baseline,
+    )
 
     pattern = re.compile(r"SPDadosCriminais_(\d{4})\.xlsx$")
     paths: dict[int, Path] = {}
@@ -195,7 +247,26 @@ def etl_command(args: argparse.Namespace) -> int:
     data_extracao = date.fromisoformat(args.data_extracao) if args.data_extracao else date.today()
     frames = {ano: read_ssp_xlsx(path, ano) for ano, path in sorted(paths.items())}
     references = load_references()
-    result = run_etl(frames, data_extracao=data_extracao, references=references)
+    try:
+        result = run_etl(frames, data_extracao=data_extracao, references=references)
+    except SchemaValidationError as exc:
+        _report_critical(ValidationReport(anomalias=exc.anomalias), args, data_extracao)
+        return 3
+
+    baseline = load_baseline(args.output_dir / "indice.json")
+    revisoes = extract_historical_reviews(load_state(ESTADO_PATH))
+    report = build_report(
+        result,
+        data_extracao=data_extracao,
+        baseline=baseline,
+        revisoes_historicas=revisoes,
+    )
+    if report.bloqueado:
+        _report_critical(report, args, data_extracao)
+        return 3
+    if report.anomalias:
+        print(report.resumo())
+
     documentos, indice = write_public_data(
         result, references=references, output_dir=args.output_dir
     )

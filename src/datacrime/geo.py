@@ -45,8 +45,8 @@ def classify_coordinate(
     Status possíveis: ``valida``, ``ausente``, ``nao_numerica``, ``zero``,
     ``fora_faixa`` e ``fora_municipio``.
     """
-    lat, lat_nonnumeric = _parse_number(latitude)
-    lon, lon_nonnumeric = _parse_number(longitude)
+    lat, lat_nonnumeric = parse_number(latitude)
+    lon, lon_nonnumeric = parse_number(longitude)
     if lat_nonnumeric or lon_nonnumeric:
         return CoordinateResult("nao_numerica", None)
     if lat is None or lon is None:
@@ -61,7 +61,7 @@ def classify_coordinate(
     return CoordinateResult("valida", cell)
 
 
-def _parse_number(value: object) -> tuple[float | None, bool]:
+def parse_number(value: object) -> tuple[float | None, bool]:
     """Retorna (valor, nao_numerico). Nulos/vazios não são não-numéricos."""
     if value is None:
         return None, False

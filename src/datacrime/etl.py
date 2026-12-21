@@ -363,6 +363,11 @@ def run_etl(
     polygon: BaseGeometry | None = None,
     h3_resolution: int = H3_RESOLUTION,
 ) -> ETLResult:
+    from datacrime.validations import ensure_schema_or_raise
+
+    for ano in sorted(frames_by_year):
+        ensure_schema_or_raise(frames_by_year[ano], ano)
+
     refs = references or load_references()
     geom = polygon or load_sao_carlos_polygon()
     prepared = [

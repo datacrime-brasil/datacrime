@@ -254,6 +254,22 @@ def test_save_state_atualiza_timestamp(tmp_path: Path) -> None:
     assert saved["atualizadoEm"] == "2026-12-21T12:00:00Z"
 
 
+def test_estado_versionado_tem_metadados_dos_cinco_anos() -> None:
+    from datacrime.config import ESTADO_PATH
+
+    state = load_state(ESTADO_PATH)
+    assert set(state["arquivos"]) == {"2022", "2023", "2024", "2025", "2026"}
+    for entry in state["arquivos"].values():
+        assert entry["url"].startswith("https://www.ssp.sp.gov.br/")
+        assert entry["etag"].startswith('"')
+        assert entry["lastModified"]
+        assert entry["tamanho"] > 0
+        assert len(entry["sha256"]) == 64
+        assert entry["extraidoEm"].endswith("Z")
+        assert set(entry["periodoCoberto"]) == {"inicio", "fim"}
+    assert state["revisoesPendentes"] == {}
+
+
 def test_run_downloads_explicita_tipos_de_outcome(tmp_path: Path) -> None:
     client = FakeClient()
     client.set_year(2023, b"a")

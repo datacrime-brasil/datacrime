@@ -33,6 +33,7 @@ armazenado no Git, em LFS ou em Releases.
 - `periodoCoberto` no estado do downloader registra o período nominal do
   arquivo anual; a cobertura efetiva (ex.: 2026 parcial até outubro) é
   publicada em `public/data/indice.json`.
+- Procedimento de download/verificação manual: `docs/fontes/ssp-download-verificacao.md`.
 - Ano inalterado (`ETag`/`Last-Modified` iguais) não é baixado novamente.
 - Ano histórico (`< ano corrente`) com metadados divergentes não é
   sobrescrito: entra em `revisoesPendentes` e exige revisão manual (`--permitir-historico`).
@@ -153,6 +154,27 @@ Antes de gravar `public/data/AAAA.json`, o exporter valida o documento contra
 colunas brutas/coordenadas, categorias sensíveis fora de `celulas`/`bairros`,
 limiares 5/10, `bairroId = nao_classificado` excluído e IDs válidos. Os testes
 automatizados seguem `T-PRIV-01..11`.
+
+## 6. Regras de exibição no front-end e CSV
+
+- Consumir somente os cubos públicos já suprimidos; a interface nunca recebe
+  contagens abaixo dos limiares.
+- Células e bairros com menos de **5** registros não existem nos cubos e não
+  devem ser exibidos, exportados ou inferidos por diferença/combinação.
+- Categorias sensíveis com menos de **10** registros não existem em
+  `totaisMunicipio`/`recortesAmplos` e nunca aparecem em `celulas`/`bairros`.
+- Categorias sensíveis só podem ser exibidas em totais municipais/mensais;
+  nunca em mapas, células, bairros ou rankings.
+- `bairroId = nao_classificado` não aparece em ranking/tabela de bairros.
+- Dias/períodos sem cobertura não são preenchidos com zero; a UI mostra
+  indisponibilidade/ausência.
+- Exportações CSV (quando implementadas na #32) derivam exclusivamente dos
+  cubos públicos suprimidos e reaplicam os limiares como defesa em
+  profundidade, sem acessar dados internos do ETL.
+- A interface deve explicar supressão e limiares de forma neutra, sem
+  linguagem de risco.
+
+Regras de bloqueio, esquema e anomalias (#14): `docs/pipeline/validacoes.md`.
 
 Vulnerabilidades ou dúvidas de privacidade: não publicar; seguir a skill
 `privacy-guard` e escalar para o desenvolvedor.

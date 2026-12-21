@@ -55,6 +55,8 @@ uv run datacrime etl --data-extracao 2026-12-16
 
 O downloader grava apenas metadados/hashes em `data/estado.json`; os XLSX
 brutos ficam em `.cache/ssp/` (ignorado pelo Git) e não são redistribuídos.
+Procedimento de download e verificação direto na SSP-SP:
+[`docs/fontes/ssp-download-verificacao.md`](docs/fontes/ssp-download-verificacao.md).
 Alterações em anos históricos (`< ano corrente`) geram `revisoesPendentes` e
 exigem revisão manual antes de sobrescrever os dados publicados.
 
@@ -63,7 +65,15 @@ ocorrência**, aplica o dicionário de naturezas/tipos de local, normaliza
 bairros, agrega coordenadas válidas em H3 resolução 9 e valida cada arquivo
 público contra `data/politica-privacidade.json` antes de gravá-lo. O contrato
 detalhado está em
-[`docs/pipeline/contrato-dados.md`](docs/pipeline/contrato-dados.md).
+[`docs/pipeline/contrato-dados.md`](docs/pipeline/contrato-dados.md) e as
+validações/bloqueios em
+[`docs/pipeline/validacoes.md`](docs/pipeline/validacoes.md).
+
+Antes de gravar, o pipeline valida esquema, variações bruscas de volume,
+coordenadas inválidas, avanço da data máxima e alterações em anos históricos.
+Anomalias críticas bloqueiam a publicação (`código de saída 3`) e, com
+`--reportar-issue` e `GH_TOKEN`/`GITHUB_TOKEN`, abrem uma issue com resumo
+agregado (sem microdados).
 
 Dependências principais: Polars com leitura XLSX via `fastexcel` (Calamine),
 H3, Shapely. Ferramentas de desenvolvimento: pytest e Ruff.
@@ -97,14 +107,19 @@ referência e a execução do CLI.
 │   ├── geo.py                # malha de São Carlos e validação de coordenadas
 │   ├── reference.py          # dicionários e política de privacidade
 │   ├── export_json.py        # cubos, supressão, AAAA.json e indice.json
-│   └── privacy.py            # validação fail-closed dos arquivos públicos
+│   ├── privacy.py            # validação fail-closed dos arquivos públicos
+│   ├── validations.py        # esquema, anomalias e relatório de bloqueio
+│   └── notifications.py      # issue idempotente de anomalia crítica
 ├── tests/
 │   ├── conftest.py           # fixtures compartilhadas
 │   ├── fixtures/             # CSVs sintéticos pequenos (sem dados reais)
 │   ├── test_environment.py   # teste mínimo de instalação/execução
 │   ├── test_downloader.py    # testes com HTTP simulado
 │   ├── test_etl.py           # normalização, datas, bairros e coordenadas
-│   └── test_export_json.py   # agregação, privacidade e CLI ETL
+│   ├── test_export_json.py   # agregação e CLI ETL
+│   ├── test_privacy.py       # critérios T-PRIV-01..11
+│   ├── test_validations.py   # esquema, anomalias e issue simulada
+│   └── test_repository.py    # nenhum XLSX/LFS versionado
 ├── data/                     # dicionários, bairros, política, malha e estado
 ├── docs/                     # auditorias, decisões, fontes, privacidade e pipeline
 └── .cache/                   # (ignorado) cache local de XLSX brutos
