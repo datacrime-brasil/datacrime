@@ -15,6 +15,7 @@ DATA_DIR = ROOT_DIR / "data"
 DICIONARIO_PATH = DATA_DIR / "dicionario.json"
 BAIRROS_PATH = DATA_DIR / "bairros.json"
 POLITICA_PRIVACIDADE_PATH = DATA_DIR / "politica-privacidade.json"
+MALHA_SAO_CARLOS_PATH = DATA_DIR / "malha-sao-carlos.geojson"
 ESTADO_PATH = DATA_DIR / "estado.json"
 
 # Saídas públicas consumidas pelo site estático.
@@ -32,6 +33,8 @@ SSP_XLSX_URL_TEMPLATE = (
     "https://www.ssp.sp.gov.br/assets/estatistica/transparencia/spDados/SPDadosCriminais_{ano}.xlsx"
 )
 MUNICIPIO_IBGE = "3548906"
+MUNICIPIO_NOME = "São Carlos"
 PRIMEIRO_ANO = 2022
+DATA_INICIAL_PUBLICA = "2022-01-01"
 H3_RESOLUTION = 9
 TIMEZONE = "America/Sao_Paulo"

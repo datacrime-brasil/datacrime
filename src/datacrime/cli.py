@@ -18,6 +18,7 @@ from datacrime.config import (
     ESTADO_PATH,
     POLITICA_PRIVACIDADE_PATH,
     PRIMEIRO_ANO,
+    PUBLIC_DATA_DIR,
     RAW_DATA_DIR,
 )
 from datacrime.downloader import (
@@ -77,6 +78,35 @@ def build_parser() -> argparse.ArgumentParser:
         type=Path,
         default=RAW_DATA_DIR,
         help="Diretório local dos XLSX brutos (padrão: .cache/ssp).",
+    )
+
+    etl = subparsers.add_parser(
+        "etl",
+        help="Gera JSONs anuais públicos e indice.json a partir dos XLSX em cache.",
+    )
+    etl.add_argument(
+        "--xlsx-dir",
+        type=Path,
+        default=RAW_DATA_DIR,
+        help="Diretório com os XLSX SPDadosCriminais_AAAA.xlsx (padrão: .cache/ssp).",
+    )
+    etl.add_argument(
+        "--output-dir",
+        type=Path,
+        default=PUBLIC_DATA_DIR,
+        help="Diretório de saída dos JSONs públicos (padrão: public/data).",
+    )
+    etl.add_argument(
+        "--anos",
+        type=int,
+        nargs="+",
+        default=None,
+        help="Anos específicos a processar (padrão: todos os XLSX encontrados).",
+    )
+    etl.add_argument(
+        "--data-extracao",
+        default=None,
+        help="Data de extração ISO (AAAA-MM-DD) usada como limite de cobertura.",
     )
     return parser
 
@@ -143,6 +173,40 @@ def download_command(args: argparse.Namespace) -> int:
     return 2 if requires_review else 0
 
 
+def etl_command(args: argparse.Namespace) -> int:
+    import re
+
+    from datacrime.etl import read_ssp_xlsx, run_etl
+    from datacrime.export_json import write_public_data
+    from datacrime.reference import load_references
+
+    pattern = re.compile(r"SPDadosCriminais_(\d{4})\.xlsx$")
+    paths: dict[int, Path] = {}
+    for path in sorted(args.xlsx_dir.glob("SPDadosCriminais_*.xlsx")):
+        match = pattern.fullmatch(path.name)
+        if match:
+            paths[int(match.group(1))] = path
+    if args.anos:
+        paths = {ano: path for ano, path in paths.items() if ano in set(args.anos)}
+    if not paths:
+        print(f"Nenhum XLSX encontrado em {args.xlsx_dir}", file=sys.stderr)
+        return 1
+
+    data_extracao = date.fromisoformat(args.data_extracao) if args.data_extracao else date.today()
+    frames = {ano: read_ssp_xlsx(path, ano) for ano, path in sorted(paths.items())}
+    references = load_references()
+    result = run_etl(frames, data_extracao=data_extracao, references=references)
+    documentos, indice = write_public_data(
+        result, references=references, output_dir=args.output_dir
+    )
+    print(
+        f"ETL concluído: {len(documentos)} ano(s) gerado(s) "
+        f"({', '.join(str(ano) for ano in sorted(documentos))}); "
+        f"cobertura até {indice['cobertura']['fim']}; saída em {args.output_dir}"
+    )
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
@@ -151,6 +215,8 @@ def main(argv: list[str] | None = None) -> int:
         return check_env()
     if args.command == "download":
         return download_command(args)
+    if args.command == "etl":
+        return etl_command(args)
 
     parser.print_help()
     return 0

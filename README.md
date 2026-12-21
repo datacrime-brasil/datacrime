@@ -14,9 +14,10 @@ e em [`data/politica-privacidade.json`](data/politica-privacidade.json).
 - **Fase 0 — Descoberta e auditoria:** concluída (#1–#7).
   Auditorias em [`docs/auditoria/`](docs/auditoria/), decisões em
   [`docs/decisoes/`](docs/decisoes/) e fontes em [`docs/fontes/`](docs/fontes/).
-- **Fase 1 — Pipeline e ingestão:** em andamento (#8–#16). A #9 configura o
-  ambiente e a estrutura inicial; downloader, ETL, agregações, validações e
-  workflow entram nas issues seguintes.
+- **Fase 1 — Pipeline e ingestão:** em andamento (#8–#16). Já implementados:
+  ambiente Python (#9), downloader com detecção de mudanças (#10) e ETL/JSONs
+  públicos com validação de privacidade (#11). Validações de anomalias,
+  workflow e operação entram nas issues seguintes.
 
 ## Ambiente Python
 
@@ -33,6 +34,36 @@ uv run datacrime check-env
 # versão do CLI
 uv run datacrime --version
 ```
+
+## Comandos do pipeline
+
+```bash
+# verificar anos novos/alterados (padrão: ano corrente)
+uv run datacrime download
+
+# backfill manual de 2022 até o ano corrente
+uv run datacrime download --backfill
+
+# anos específicos e opções de revisão
+uv run datacrime download --anos 2022 2026
+uv run datacrime download --force
+uv run datacrime download --permitir-historico
+
+# gerar public/data/AAAA.json e indice.json a partir dos XLSX em .cache/ssp
+uv run datacrime etl --data-extracao 2026-12-16
+```
+
+O downloader grava apenas metadados/hashes em `data/estado.json`; os XLSX
+brutos ficam em `.cache/ssp/` (ignorado pelo Git) e não são redistribuídos.
+Alterações em anos históricos (`< ano corrente`) geram `revisoesPendentes` e
+exigem revisão manual antes de sobrescrever os dados publicados.
+
+O ETL filtra São Carlos pelo código IBGE, particiona os JSONs pelo **ano da
+ocorrência**, aplica o dicionário de naturezas/tipos de local, normaliza
+bairros, agrega coordenadas válidas em H3 resolução 9 e valida cada arquivo
+público contra `data/politica-privacidade.json` antes de gravá-lo. O contrato
+detalhado está em
+[`docs/pipeline/contrato-dados.md`](docs/pipeline/contrato-dados.md).
 
 Dependências principais: Polars com leitura XLSX via `fastexcel` (Calamine),
 H3, Shapely. Ferramentas de desenvolvimento: pytest e Ruff.
@@ -59,12 +90,23 @@ referência e a execução do CLI.
 ├── src/datacrime/
 │   ├── __init__.py           # versão do pacote
 │   ├── __main__.py           # execução com `python -m datacrime`
-│   ├── cli.py                # CLI inicial (`--version`, `check-env`)
-│   └── config.py             # caminhos e constantes da Fase 0
+│   ├── cli.py                # CLI (check-env, download, etl)
+│   ├── config.py             # caminhos e constantes da Fase 0
+│   ├── downloader.py         # HEAD/ETag, retry, SHA-256 e data/estado.json
+│   ├── etl.py                # normalização, classificação, H3 e leitura XLSX
+│   ├── geo.py                # malha de São Carlos e validação de coordenadas
+│   ├── reference.py          # dicionários e política de privacidade
+│   ├── export_json.py        # cubos, supressão, AAAA.json e indice.json
+│   └── privacy.py            # validação fail-closed dos arquivos públicos
 ├── tests/
-│   └── test_environment.py   # teste mínimo de instalação/execução
-├── data/                     # dicionários, bairros e política de privacidade
-├── docs/                     # auditorias, decisões, fontes e privacidade
+│   ├── conftest.py           # fixtures compartilhadas
+│   ├── fixtures/             # CSVs sintéticos pequenos (sem dados reais)
+│   ├── test_environment.py   # teste mínimo de instalação/execução
+│   ├── test_downloader.py    # testes com HTTP simulado
+│   ├── test_etl.py           # normalização, datas, bairros e coordenadas
+│   └── test_export_json.py   # agregação, privacidade e CLI ETL
+├── data/                     # dicionários, bairros, política, malha e estado
+├── docs/                     # auditorias, decisões, fontes, privacidade e pipeline
 └── .cache/                   # (ignorado) cache local de XLSX brutos
 ```
 
@@ -77,7 +119,8 @@ referência e a execução do CLI.
   metadados (#11/#12).
 - `public/data/heartbeat.json` — última execução bem-sucedida do workflow (#43).
 
-## Comandos planejados
+## Próximos passos
 
-Os subcomandos de download, ETL e validação serão adicionados nas issues
-#10–#14. Até lá, o CLI expõe apenas `--version` e `check-env`.
+Validações de anomalias (#14), testes de privacidade adicionais (#12/#16),
+workflow semanal/backfill (#13) e operação (#43+) serão adicionados nas issues
+seguintes.

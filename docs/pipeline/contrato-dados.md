@@ -51,7 +51,7 @@ Cada linha de São Carlos é normalizada para:
 | `sensivel` | Categoria presente em `categoriasSensiveis` da política. |
 | `tipo_local_id` | `DESCR_TIPOLOCAL` via dicionário; ausente/desconhecido/vazio em 2022–2024 = `nao_classificado`. |
 | `bairro_id` | `mapeamentoValoresOriginais` e depois `aliasPorChaveNormalizada` de `data/bairros.json`; fallback `nao_classificado`. |
-| `celula_id` | Célula H3 resolução 9 apenas para coordenadas numéricas, em faixa, diferentes de `(0,0)` e dentro da malha oficial do IBGE de São Carlos (`data/malha-sao-carlos.geojson`). |
+| `celula_id` | Célula H3 resolução 9 apenas para coordenadas numéricas, em faixa, diferentes de `(0,0)` e dentro da malha oficial do IBGE de São Carlos (`data/malha-sao-carlos.geojson`, obtida da API de malhas do IBGE com qualidade máxima em 2026-12-21). |
 
 Cobertura pública: `2022-01-01` até a última data de ocorrência disponível;
 registros fora da cobertura entram apenas na metadata de qualidade.
@@ -69,16 +69,8 @@ Chaves de topo permitidas: `versao`, `ano`, `cobertura`, `totaisMunicipio`,
     "inicio": "2022-01-01",
     "fim": "2022-12-31",
     "completo": true,
-    "diasComDados": 3,
-    "qualidade": {
-      "totalRegistros": 30,
-      "registrosSemData": 0,
-      "registrosForaCobertura": 0,
-      "registrosComCoordenadaValida": 20,
-      "registrosSemCoordenadaValida": 10,
-      "registrosBairroNaoClassificado": 1,
-      "registrosNaturezaNaoClassificada": 0
-    }
+    "preliminar": false,
+    "diasComDados": 3
   },
   "totaisMunicipio": [[0, "furtos", 5]],
   "celulas": [[0, "<idH3>", "furtos", "via_publica", 5]],
@@ -109,7 +101,7 @@ Contém a metadata consumida pelo site:
 ```json
 {
   "versao": 1,
-  "dataExtracao": "2026-12-16T00:00:00Z",
+  "dataExtracao": "2026-12-16",
   "diaZero": "2022-01-01",
   "municipio": {"ibge": "3548906", "nome": "São Carlos"},
   "fonte": {"nome": "SSP-SP", "urlTemplate": "..."},
@@ -118,7 +110,8 @@ Contém a metadata consumida pelo site:
     "fim": "2026-10-31",
     "ultimoDiaDisponivel": "2026-10-31",
     "anos": ["2022", "2023", "2024", "2025", "2026"],
-    "preliminar": true
+    "preliminar": true,
+    "ultimoAno": 2026
   },
   "anos": {
     "2026": {
@@ -130,14 +123,28 @@ Contém a metadata consumida pelo site:
     }
   },
   "politicaPrivacidadeVersao": 2,
+  "limiares": {"celula": 5, "bairro": 5, "categoriaSensivel": 10},
   "categorias": [],
   "tiposLocal": [],
-  "bairros": []
+  "bairros": [],
+  "qualidadePorArquivo": {
+    "2022": {
+      "linhasOrigem": 0,
+      "linhasSaoCarlos": 0,
+      "registrosSemData": 0,
+      "registrosForaCobertura": 0,
+      "registrosComCoordenadaValida": 0
+    }
+  }
 }
 ```
 
 `categorias`, `tiposLocal` e `bairros` são os dicionários de exibição
 provenientes de `data/dicionario.json` e `data/bairros.json`.
+`qualidadePorArquivo` registra métricas agregadas de qualidade por arquivo de
+origem. Contagens de fallback (`registrosNaturezaNaoClassificada` e
+`registrosBairroNaoClassificado`) só são publicadas quando atingem os
+respectivos limiares (10 e 5); abaixo disso são omitidas.
 
 ## 5. Privacidade e validação
 
