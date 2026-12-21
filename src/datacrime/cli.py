@@ -270,13 +270,17 @@ def _report_critical(report, args: argparse.Namespace, data_extracao: date) -> N
 def etl_command(args: argparse.Namespace) -> int:
     import re
 
-    from datacrime.etl import read_ssp_xlsx, run_etl
+    import polars as pl
+
+    from datacrime.etl import ETLResult, prepare_frame, read_ssp_xlsx
     from datacrime.export_json import write_public_data
+    from datacrime.geo import load_sao_carlos_polygon
     from datacrime.reference import load_references
     from datacrime.validations import (
         SchemaValidationError,
         ValidationReport,
         build_report,
+        ensure_schema_or_raise,
         extract_historical_reviews,
         load_baseline,
     )
@@ -294,13 +298,34 @@ def etl_command(args: argparse.Namespace) -> int:
         return 1
 
     data_extracao = date.fromisoformat(args.data_extracao) if args.data_extracao else date.today()
-    frames = {ano: read_ssp_xlsx(path, ano) for ano, path in sorted(paths.items())}
     references = load_references()
-    try:
-        result = run_etl(frames, data_extracao=data_extracao, references=references)
-    except SchemaValidationError as exc:
-        _report_critical(ValidationReport(anomalias=exc.anomalias), args, data_extracao)
-        return 3
+    polygon = load_sao_carlos_polygon()
+    prepared_records = []
+    qualidade_por_arquivo = {}
+    for ano, path in sorted(paths.items()):
+        frame = read_ssp_xlsx(path, ano)
+        try:
+            ensure_schema_or_raise(frame, ano)
+            preparado = prepare_frame(
+                frame,
+                ano_arquivo=ano,
+                data_extracao=data_extracao,
+                references=references,
+                polygon=polygon,
+            )
+        except SchemaValidationError as exc:
+            _report_critical(ValidationReport(anomalias=exc.anomalias), args, data_extracao)
+            return 3
+        finally:
+            del frame
+        prepared_records.append(preparado.records)
+        qualidade_por_arquivo[ano] = preparado.qualidade
+    records = pl.concat(prepared_records, how="vertical") if prepared_records else pl.DataFrame()
+    result = ETLResult(
+        records=records,
+        qualidade_por_arquivo=qualidade_por_arquivo,
+        data_extracao=data_extracao,
+    )
 
     baseline = load_baseline(args.output_dir / "indice.json")
     revisoes = extract_historical_reviews(load_state(ESTADO_PATH))

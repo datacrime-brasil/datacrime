@@ -139,9 +139,14 @@ def validate_raw_schema(frame: pl.DataFrame, ano: int) -> list[Anomaly]:
         )
         return anomalias
 
+    tamanho = normalized.height
     for campo in ("codigo_ibge", "municipio_circunscricao", "natureza_apurada"):
-        valores = [_texto(v) for v in normalized[campo].to_list()]
-        if not any(valores):
+        valores = normalized[campo]
+        totalmente_vazia = valores.null_count() == tamanho
+        if not totalmente_vazia:
+            amostra = [_texto(v) for v in valores.drop_nulls().head(1000).to_list()]
+            totalmente_vazia = not any(amostra)
+        if totalmente_vazia:
             anomalias.append(
                 Anomaly(
                     codigo="valores_obrigatorios_ausentes",
@@ -151,9 +156,9 @@ def validate_raw_schema(frame: pl.DataFrame, ano: int) -> list[Anomaly]:
                 )
             )
 
-    datas = [_texto(v) for v in normalized["data_ocorrencia"].to_list()]
-    nao_vazias = [v for v in datas if v is not None]
-    parseaveis = sum(1 for v in datas if parse_date(v) is not None)
+    amostra_datas = normalized["data_ocorrencia"].drop_nulls().head(5000).to_list()
+    nao_vazias = [valor for valor in amostra_datas if _texto(valor) is not None]
+    parseaveis = sum(1 for valor in amostra_datas if parse_date(valor) is not None)
     if nao_vazias and parseaveis == 0:
         anomalias.append(
             Anomaly(
@@ -162,18 +167,20 @@ def validate_raw_schema(frame: pl.DataFrame, ano: int) -> list[Anomaly]:
                 mensagem=f"Nenhuma data de ocorrência parseável no arquivo de {ano}",
                 metricas={
                     "ano": ano,
-                    "valoresNaoVazios": len(nao_vazias),
+                    "valoresAmostrados": len(nao_vazias),
                     "datasParseaveis": 0,
                 },
             )
         )
 
     for campo in ("latitude", "longitude"):
-        valores = normalized[campo].to_list()
-        nao_vazios = [v for v in valores if _texto(v) is not None]
-        numericos = sum(
-            1 for v in valores if not parse_number(v)[1] and parse_number(v)[0] is not None
-        )
+        amostra = normalized[campo].drop_nulls().head(5000).to_list()
+        nao_vazios = [valor for valor in amostra if _texto(valor) is not None]
+        numericos = 0
+        for valor in amostra:
+            numero, nao_numerico = parse_number(valor)
+            if not nao_numerico and numero is not None:
+                numericos += 1
         if nao_vazios and numericos == 0:
             anomalias.append(
                 Anomaly(
@@ -183,7 +190,7 @@ def validate_raw_schema(frame: pl.DataFrame, ano: int) -> list[Anomaly]:
                     metricas={
                         "ano": ano,
                         "campo": campo,
-                        "valoresNaoVazios": len(nao_vazios),
+                        "valoresAmostrados": len(nao_vazios),
                         "valoresNumericos": 0,
                     },
                 )

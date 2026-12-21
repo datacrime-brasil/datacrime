@@ -251,12 +251,21 @@ def prepare_frame(
     refs = references or load_references()
     geom = polygon or load_sao_carlos_polygon()
     normalized = normalize_columns(frame)
+    linhas_origem = normalized.height
+    normalized = normalized.with_columns(
+        pl.col("codigo_ibge")
+        .cast(pl.String)
+        .str.strip_chars()
+        .str.replace(r"\.0$", "")
+        .alias("codigo_ibge")
+    )
+    normalized = normalized.filter(pl.col("codigo_ibge") == MUNICIPIO_IBGE)
     columns = {name: normalized[name].to_list() for name in normalized.columns}
 
     qualidade = {
-        "linhasOrigem": len(normalized),
-        "linhasOutrasCidades": 0,
-        "linhasSaoCarlos": 0,
+        "linhasOrigem": linhas_origem,
+        "linhasOutrasCidades": linhas_origem - normalized.height,
+        "linhasSaoCarlos": normalized.height,
         "municipioCircunscricaoDivergente": 0,
         "registrosSemData": 0,
         "registrosForaCobertura": 0,
@@ -275,11 +284,6 @@ def prepare_frame(
     bairro_fallback = refs.bairros["fallback"]["id"]
 
     for index in range(len(normalized)):
-        codigo = _code_text(columns["codigo_ibge"][index])
-        if codigo != MUNICIPIO_IBGE:
-            qualidade["linhasOutrasCidades"] += 1
-            continue
-        qualidade["linhasSaoCarlos"] += 1
         municipio_circ = _text_value(columns["municipio_circunscricao"][index])
         if municipio_circ is None or municipio_circ.upper() != "S.CARLOS":
             qualidade["municipioCircunscricaoDivergente"] += 1

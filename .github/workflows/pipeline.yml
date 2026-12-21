@@ -37,6 +37,15 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Verificar dados públicos existentes
+        id: dados
+        run: |
+          if [ -f public/data/indice.json ]; then
+            echo "existe=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "existe=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Configurar uv
         uses: astral-sh/setup-uv@v5
         with:
@@ -54,19 +63,19 @@ jobs:
         run: uv run pytest
 
       - name: Baixar dados da SSP-SP
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' || steps.dados.outputs.existe == 'false'
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          if [ "${{ inputs.backfill }}" = "true" ]; then
+          if [ "${{ inputs.backfill }}" = "true" ] || [ ! -f public/data/indice.json ]; then
             uv run datacrime download --backfill --force --reportar-issue
           else
             uv run datacrime download --reportar-issue
           fi
 
       - name: Executar ETL e validações
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' || steps.dados.outputs.existe == 'false'
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
@@ -82,11 +91,11 @@ jobs:
           uv run datacrime etl --data-extracao "$DATA" --reportar-issue
 
       - name: Gerar heartbeat
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' || steps.dados.outputs.existe == 'false'
         run: uv run datacrime heartbeat
 
       - name: Commitar dados e metadados
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' || steps.dados.outputs.existe == 'false'
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
@@ -116,6 +125,10 @@ jobs:
         id: site
         run: |
           if [ -f web/dist/index.html ]; then
+            if [ ! -f web/dist/data/indice.json ]; then
+              echo "::error::Build sem public/data/indice.json; backfill/ETL não gerou os dados."
+              exit 1
+            fi
             echo "existe=true" >> "$GITHUB_OUTPUT"
             echo "caminho=web/dist" >> "$GITHUB_OUTPUT"
           elif [ -f public/index.html ]; then
