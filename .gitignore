@@ -7,3 +7,16 @@ dist/
 .env
 .env.*
 !.env.example
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+.coverage
+htmlcov/
+
+# Cache local de dados brutos (nunca versionar XLSX)
+.cache/
