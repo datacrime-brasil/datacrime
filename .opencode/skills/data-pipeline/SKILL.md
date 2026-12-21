@@ -17,7 +17,7 @@ GitHub Actions (cron semanal + workflow_dispatch)
       ├─ baixa somente os anos que mudaram
       ├─ extrai São Carlos, normaliza e agrega
       ├─ grava public/data/AAAA.json + estado.json
-      ├─ salva XLSX bruto em GitHub Releases (opcional)
+      ├─ mantém apenas metadados/hashes (XLSX bruto não é redistribuído)
       ├─ roda testes e build estático
       └─ publica no GitHub Pages
 
@@ -70,7 +70,7 @@ Dicionários de células, categorias, tipos de local e bairros ficam em `indice.
 - Baixar apenas anos novos ou alterados; suportar backfill de 2022 até o ano atual via `workflow_dispatch`.
 - Usar timeout, retry e validação de tamanho.
 - Calcular SHA-256 e registrar URL, cabeçalhos, data da extração e período coberto.
-- Nunca commitar XLSX bruto ou usar Git LFS.
+- Nunca commitar XLSX bruto, usar Git LFS ou publicar os brutos em GitHub Releases; manter apenas metadados e hashes.
 
 ## Validações e anomalias
 

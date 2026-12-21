@@ -1,7 +1,7 @@
 # Regras de privacidade, publicação e supressão (Fase 0 — issue #6)
 
-- **Status:** versão 1 — **aprovada pelo desenvolvedor em 2026-12-18** (`statusAprovacao: "aprovado"` em `data/politica-privacidade.json`).
-- **Data:** 2026-12-18.
+- **Status:** versão 2 — **aprovada pelo desenvolvedor em 2026-12-21** (`statusAprovacao: "aprovado"` em `data/politica-privacidade.json`).
+- **Data:** 2026-12-21 (versão 1 aprovada em 2026-12-18; versão 2 incorpora a decisão da #7 sobre `bairroId = nao_classificado` no cubo `bairros`).
 - **Escopo:** definir o que pode ser gravado nos arquivos públicos, os limiares de supressão, as categorias sensíveis e os critérios verificáveis para testes automatizados de privacidade no ETL/cliente/CSV.
 - **Documento irmão:** `data/politica-privacidade.json` (política legível por máquina, consumida pelo pipeline e pelos testes).
 - **Dependências:** `data/dicionario.json` (#5), a skill `privacy-guard` e `references/publication-matrix.md` continuam normativos; em caso de conflito, aplica-se a regra mais restritiva.
@@ -35,7 +35,7 @@ Os arquivos públicos (`public/data/AAAA.json`, `public/data/indice.json`) só p
 |---|---|---|---|---|
 | `totaisMunicipio` | `[diaDoAno, categoriaId, total]` | **Todas** (inclusive sensíveis) | Município / diário | Categoria sensível com `total < 10`: **omitir** a entrada. Categoria não sensível: publicar conforme matriz. |
 | `celulas` | `[diaDoAno, celulaId, categoriaId, tipoLocalId, total]` | **Somente não sensíveis** | Célula H3 resolução **≥ 9** / diário | Qualquer entrada com `total < 5`: **omitir**. Categoria sensível: **nunca gerar**. |
-| `bairros` | `[diaDoAno, bairroId, categoriaId, total]` | **Somente não sensíveis** | Bairro / diário | Qualquer entrada com `total < 5`: **omitir**. Categoria sensível: **nunca gerar**. |
+| `bairros` | `[diaDoAno, bairroId, categoriaId, total]` | **Somente não sensíveis** | Bairro / diário | Qualquer entrada com `total < 5`: **omitir**. Categoria sensível: **nunca gerar**. Excluir `bairroId = nao_classificado`. |
 | `recortesAmplos` | `[mes, categoriaId, total]` | **Somente sensíveis** | Município / mensal | Qualquer entrada com `total < 10`: **omitir**. Sem recorte geográfico sub-municipal. |
 
 Regras de interpretação:
@@ -45,6 +45,7 @@ Regras de interpretação:
 3. **Sem detalhamento derivado:** não publicar tabelas de células/bairros que permitam recuperar uma entrada suprimida (por exemplo, categórico ou por tipo de local com total < 5). Se uma agregação derivada resultar em < 5, ela também é omitida.
 4. **Recortes amplos:** para categorias sensíveis, o único recorte sub-anual público é `recortesAmplos` mensal municipal com mínimo 10; além dos `totaisMunicipio` diários, também com mínimo 10. Não há célula nem bairro para sensíveis.
 5. **Limiares:** célula/bairro = **5**; categoria sensível = **10** (tanto em `totaisMunicipio` diário quanto em `recortesAmplos` mensal).
+6. **Fallback de bairro:** entradas com `bairroId = nao_classificado` são excluídas do cubo `bairros` e não aparecem em ranking/tabela (#7); esses registros permanecem nos totais municipais e na metadata de cobertura, quando publicáveis.
 
 ## 3. Dados e campos proibidos
 
@@ -84,6 +85,7 @@ Os testes do pipeline devem falhar (fail closed) se qualquer critério abaixo fo
 | `T-PRIV-08` | CSV/detalhes da UI usam apenas cubos públicos suprimidos e não exibem contagens abaixo dos limiares. | Testes de UI/Playwright e de exportação. |
 | `T-PRIV-09` | Natureza/tipo de local desconhecidos caem em `nao_classificado` e são tratados como sensíveis. | Teste unitário de classificação. |
 | `T-PRIV-10` | IDs de categoria, tipo de local, célula H3 (resolução >= 9) e bairro são válidos e referenciam os dicionários/geometrias oficiais. | Teste de integridade dos JSONs. |
+| `T-PRIV-11` | Nenhuma entrada do cubo `bairros` usa `bairroId = nao_classificado`; esses registros permanecem apenas em `totaisMunicipio` e na metadata de cobertura. | Teste de geração + validação do JSON e fixture sintética. |
 
 Critérios adicionais de teste interno (não publicados):
 
@@ -93,7 +95,7 @@ Critérios adicionais de teste interno (não publicados):
 
 ## 6. Regras de operação e auditoria
 
-- O ETL deve **falhar** se: categoria desconhecida não estiver no fallback; alguma categoria sensível aparecer em `celulas`/`bairros`; algum total violar limiar; alguma coluna proibida for incluída no JSON; o dicionário e a política estiverem dessincronizados.
+- O ETL deve **falhar** se: categoria desconhecida não estiver no fallback; alguma categoria sensível aparecer em `celulas`/`bairros`; alguma entrada de `bairros` usar `bairroId = nao_classificado`; algum total violar limiar; alguma coluna proibida for incluída no JSON; o dicionário e a política estiverem dessincronizados.
 - Qualquer mudança de limiar, lista de categorias sensíveis ou formato de cubo exige nova versão de `data/politica-privacidade.json`/`data/dicionario.json`, atualização deste documento e dos testes.
 - Exceções ou decisões específicas devem ser registradas na metodologia e no changelog do projeto.
 - Os arquivos públicos não podem conter `null` ou `0` usados para mascarar supressão; a omissão da entrada é a representação de supressão.
@@ -105,4 +107,4 @@ Critérios adicionais de teste interno (não publicados):
 - [x] Lista de categorias sensíveis fechada.
 - [x] Critérios verificáveis para testes automatizados de privacidade.
 
-**Aprovação:** documento e política aprovados em 2026-12-18; `statusAprovacao: "aprovado"` registrado em `data/politica-privacidade.json`.
+**Aprovação:** documento e política aprovados em 2026-12-18 (versão 1) e atualizados/aprovados em 2026-12-21 (versão 2); `statusAprovacao: "aprovado"` registrado em `data/politica-privacidade.json`.

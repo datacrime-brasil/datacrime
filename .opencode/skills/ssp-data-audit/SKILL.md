@@ -17,7 +17,7 @@ Fluxo para investigar os microdados criminais georreferenciados da SSP-SP antes 
 
 - Baixe e processe os XLSX **fora do repositório**, em diretório temporário como `/home/vini/tmp/opencode/ssp/`.
 - Nunca commite XLSX bruto, objetos Git LFS, amostras sensíveis ou coordenadas exatas.
-- Snapshots brutos, se adotados depois, ficam em GitHub Releases mediante autorização; no repositório entram apenas URL, `ETag`, `Last-Modified`, SHA-256 e metadados.
+- Não publicar os XLSX brutos em GitHub Releases nem em armazenamento público (sem licença explícita de redistribuição; ver `docs/fontes/ssp-termos-privacidade.md`); no repositório entram apenas URL, `ETag`, `Last-Modified`, tamanho, SHA-256, data da extração e período coberto.
 - Fixtures para testes devem ser sintéticas ou anonimizadas e pequenas.
 
 ## Fluxo de auditoria

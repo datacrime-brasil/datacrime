@@ -19,7 +19,7 @@ Convenções de CI/CD e operação do site estático. As regras do `AGENTS.md` c
 2. Fazer `HEAD` em `SPDadosCriminais_{ANO}.xlsx` e comparar `ETag`/`Last-Modified` com `data/estado.json`.
 3. Baixar apenas anos novos ou alterados.
 4. Calcular SHA-256 e registrar URL, `ETag`, `Last-Modified`, data da extração e período coberto.
-5. Opcionalmente anexar o XLSX bruto a uma GitHub Release (nunca ao Git comum nem LFS).
+5. Não redistribuir o XLSX bruto; registrar apenas metadados e hashes em `data/estado.json` (ver seção de armazenamento).
 6. Ler o XLSX com `calamine`, filtrar São Carlos, normalizar e gerar o JSON do ano.
 7. Rodar testes e validações de anomalia (esquema, queda/aumento brusco, coordenadas inválidas, data máxima parada, alteração inesperada de ano histórico).
 8. Atualizar `public/data/`, `estado.json`, `indice.json` e `heartbeat.json`.
@@ -33,7 +33,7 @@ Convenções de CI/CD e operação do site estático. As regras do `AGENTS.md` c
 - **Ano corrente sem anomalias:** publicar automaticamente após os testes.
 - **Ano histórico alterado ou anomalia crítica:** falhar, abrir issue com resumo e exigir revisão manual antes de publicar.
 - Não usar Cloudflare, AWS, API própria, banco de dados ou Git LFS.
-- Arquivos acima de 100 MiB são rejeitados pelo Git comum; XLSX brutos só em Releases, se essa opção for adotada.
+- Arquivos acima de 100 MiB são rejeitados pelo Git comum; XLSX brutos não são commitados nem publicados em Releases (sem licença explícita de redistribuição; ver `docs/fontes/ssp-termos-privacidade.md`).
 - GitHub Pages serve gzip automaticamente; não gerar `.json.gz` manualmente.
 
 ## Prevenção de falhas silenciosas
@@ -45,9 +45,10 @@ Convenções de CI/CD e operação do site estático. As regras do `AGENTS.md` c
 
 ## Armazenamento dos XLSX brutos
 
-- Preferência: anexar cada XLSX baixado a uma GitHub Release com tag do tipo `dados-2026-11`, mantendo no repositório apenas metadados e hashes.
-- Alternativa mais enxuta: não guardar os brutos; manter URL, `ETag`, `Last-Modified`, SHA-256 e data da extração.
-- Nunca commitar XLSX no repositório nem usar Git LFS.
+- Postura padrão: **não redistribuir os XLSX brutos** (não há licença explícita localizada em `docs/fontes/ssp-termos-privacidade.md`). Manter no repositório apenas URL, `ETag`, `Last-Modified`, tamanho, SHA-256, data da extração e período coberto em `data/estado.json`.
+- Documentar como baixar e conferir novamente os arquivos diretamente na SSP-SP.
+- Qualquer armazenamento futuro de snapshot exige decisão explícita do desenvolvedor, base legal/licença e armazenamento privado fora do repositório público.
+- Nunca commitar XLSX no repositório, nem usar Git LFS, nem anexar brutos a Releases/assets/issues.
 
 ## Runbook de operação
 

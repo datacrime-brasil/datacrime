@@ -1,9 +1,9 @@
 {
-  "versao": 1,
-  "atualizadoEm": "2026-12-18",
+  "versao": 2,
+  "atualizadoEm": "2026-12-21",
   "fonteDicionario": "data/dicionario.json",
   "statusAprovacao": "aprovado",
-  "dataAprovacao": "2026-12-18",
+  "dataAprovacao": "2026-12-21",
   "limiares": {
     "celula": 5,
     "bairro": 5,
@@ -55,6 +55,7 @@
       "categorias": "nao_sensiveis",
       "escopoGeografico": "bairro",
       "granularidadeTemporal": "dia",
+      "bairroIdsExcluidos": ["nao_classificado"],
       "supressao": {
         "aplicarSomenteCategoriasSensiveis": false,
         "minimo": 5,
@@ -121,7 +122,8 @@
     "categorias sensíveis em celulas, bairros ou qualquer recorte geográfico sub-municipal",
     "contagens abaixo do limiar aplicável, mesmo em CSV ou detalhe de interface",
     "preenchimento de dias/meses sem cobertura com zero",
-    "exportação de dados suprimidos por CSV ou API"
+    "exportação de dados suprimidos por CSV ou API",
+    "bairroId nao_classificado no cubo bairros (fallback sem localização confiável)"
   ],
   "criteriosDeTeste": [
     {
@@ -163,6 +165,10 @@
     {
       "id": "T-PRIV-10",
       "descricao": "Todos os IDs de categoria, tipoLocal, célula H3 (resolução >= 9) e bairro são válidos e referenciam os dicionários/geometrias oficiais."
+    },
+    {
+      "id": "T-PRIV-11",
+      "descricao": "Nenhuma entrada do cubo bairros usa bairroId nao_classificado; esses registros permanecem apenas em totaisMunicipio e na metadata de cobertura."
     }
   ]
 }
