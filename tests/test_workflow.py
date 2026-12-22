@@ -44,6 +44,7 @@ def test_workflow_etapas_principais() -> None:
         "datacrime etl",
         "datacrime heartbeat",
         "public/data/indice.json",
+        "politicaPrivacidadeVersao",
         "web/dist/data/indice.json",
         "actions/upload-pages-artifact@v3",
         "actions/deploy-pages@v4",

@@ -54,7 +54,7 @@ function makeIndex(): IndexData {
       },
     },
     politicaPrivacidadeVersao: 2,
-    limiares: { celula: 5, bairro: 5, categoriaSensivel: 10 },
+    limiares: { celula: 4, bairro: 4, categoriaSensivel: 10 },
     categorias: [
       { id: 'furtos', nome: 'Furtos', sensivel: false },
       { id: 'roubos', nome: 'Roubos', sensivel: false },
@@ -159,14 +159,18 @@ describe('filtro inclusivo e agregação', () => {
       inicio: '2025-12-12',
       fim: '2025-12-13',
     });
-    expect(cells).toHaveLength(1);
+    expect(cells).toHaveLength(2);
     expect(cells[0]).toMatchObject({
       celulaId: 'cellA',
       total: 11,
       categorias: { furtos: 11 },
     });
+    expect(cells[1]).toMatchObject({
+      celulaId: 'cellB',
+      total: 4,
+      categorias: { roubos: 4 },
+    });
     expect(cells.some((c) => c.celulaId === 'cellC')).toBe(false);
-    expect(cells.some((c) => c.celulaId === 'cellB')).toBe(false);
   });
 
   it('aplica filtros de categoria e tipo de local em células', () => {
@@ -175,7 +179,8 @@ describe('filtro inclusivo e agregação', () => {
       fim: '2025-12-12',
       tipoLocal: 'residencia',
     });
-    expect(cells).toEqual([]); // cellB tem total 4 (<5) e é suprimida
+    expect(cells).toHaveLength(1);
+    expect(cells[0].celulaId).toBe('cellB');
     const onlyFurtos = aggregateCells([YEAR_2025], INDEX, {
       inicio: '2025-12-12',
       fim: '2025-12-12',
@@ -193,8 +198,39 @@ describe('filtro inclusivo e agregação', () => {
     });
     expect(bairros).toEqual([
       { bairroId: 'centro', nome: 'Centro', total: 5, categorias: { furtos: 5 } },
+      {
+        bairroId: 'jardim_macarengo',
+        nome: 'Jardim Macarengo',
+        total: 4,
+        categorias: { furtos: 4 },
+      },
     ]);
     expect(bairros.some((b) => b.bairroId === 'nao_classificado')).toBe(false);
+  });
+
+  it('mantém limiar 4: totais 3 são omitidos em células e bairros', () => {
+    const year: YearData = {
+      ...YEAR_2026,
+      totaisMunicipio: [[day('2026-12-12'), 'furtos', 3]],
+      celulas: [
+        [day('2026-12-12'), 'cell3', 'furtos', 'via_publica', 3],
+        [day('2026-12-12'), 'cell4', 'furtos', 'via_publica', 4],
+      ],
+      bairros: [
+        [day('2026-12-12'), 'centro', 'furtos', 3],
+        [day('2026-12-12'), 'jardim_macarengo', 'furtos', 4],
+      ],
+    };
+    const cells = aggregateCells([year], INDEX, {
+      inicio: '2026-12-12',
+      fim: '2026-12-12',
+    });
+    expect(cells.map((c) => c.celulaId)).toEqual(['cell4']);
+    const bairros = aggregateBairros([year], INDEX, {
+      inicio: '2026-12-12',
+      fim: '2026-12-12',
+    });
+    expect(bairros.map((b) => b.bairroId)).toEqual(['jardim_macarengo']);
   });
 });
 

@@ -40,11 +40,20 @@ jobs:
       - name: Verificar dados públicos existentes
         id: dados
         run: |
-          if [ -f public/data/indice.json ]; then
-            echo "existe=true" >> "$GITHUB_OUTPUT"
-          else
+          if [ ! -f public/data/indice.json ]; then
             echo "existe=false" >> "$GITHUB_OUTPUT"
+            exit 0
           fi
+          if [ -f data/politica-privacidade.json ]; then
+            PUB="$(python3 -c 'import json; print(json.load(open("public/data/indice.json")).get("politicaPrivacidadeVersao"))')"
+            POL="$(python3 -c 'import json; print(json.load(open("data/politica-privacidade.json")).get("versao"))')"
+            if [ "$PUB" != "$POL" ]; then
+              echo "Política pública v$PUB difere da política atual v$POL; reprocessamento necessário."
+              echo "existe=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          fi
+          echo "existe=true" >> "$GITHUB_OUTPUT"
 
       - name: Configurar uv
         uses: astral-sh/setup-uv@v5

@@ -47,9 +47,10 @@ function AboutPanel({ index }: { index: IndexData }) {
       <ul className="list-disc space-y-1 pl-5">
         <li>Data de referência: data do fato; recortes usam intervalo inclusivo.</li>
         <li>
-          Células H3 (resolução 9) e bairros só são exibidos com {index.limiares.celula} ou mais
-          registros publicados; categorias sensíveis só aparecem em totais municipais/mensais com{' '}
-          {index.limiares.categoriaSensivel} ou mais registros.
+          Células H3 (resolução 9) e bairros só são exibidos com {index.limiares.celula} e{' '}
+          {index.limiares.bairro} ou mais registros publicados, respectivamente; categorias
+          sensíveis só aparecem em totais municipais/mensais com {index.limiares.categoriaSensivel}{' '}
+          ou mais registros.
         </li>
         <li>
           A supressão já ocorre nos arquivos públicos: a interface não recebe nem reconstrói
@@ -462,9 +463,10 @@ export default function App() {
                     />
                   </div>
                   <p className="text-xs text-slate-600">
-                    Contagens abaixo dos limiares de privacidade (célula/bairro: 5; categoria
-                    sensível: 10) já foram omitidas dos arquivos públicos e não são reconstruídas
-                    por cálculos da interface.
+                    Contagens abaixo dos limiares de privacidade (célula: {index.limiares.celula};
+                    bairro: {index.limiares.bairro}; categoria sensível:{' '}
+                    {index.limiares.categoriaSensivel}) já foram omitidas dos arquivos públicos e
+                    não são reconstruídas por cálculos da interface.
                   </p>
                 </div>
               )}
@@ -486,9 +488,10 @@ export default function App() {
               <div className="rounded-lg border border-slate-200 bg-white p-3 text-xs text-slate-600">
                 <p className="font-semibold text-slate-800">Privacidade</p>
                 <p className="mt-1">
-                  Células e bairros com menos de {index.limiares.celula} registros e categorias
-                  sensíveis com menos de {index.limiares.categoriaSensivel} não são exibidos. Dados
-                  suprimidos não são inferidos pela interface.
+                  Células com menos de {index.limiares.celula} registros, bairros com menos de{' '}
+                  {index.limiares.bairro} registros e categorias sensíveis com menos de{' '}
+                  {index.limiares.categoriaSensivel} não são exibidos. Dados suprimidos não são
+                  inferidos pela interface.
                 </p>
               </div>
             </aside>

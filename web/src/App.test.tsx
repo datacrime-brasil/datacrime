@@ -26,7 +26,7 @@ const INDEX = {
     },
   },
   politicaPrivacidadeVersao: 2,
-  limiares: { celula: 5, bairro: 5, categoriaSensivel: 10 },
+  limiares: { celula: 4, bairro: 4, categoriaSensivel: 10 },
   categorias: [{ id: 'furtos', nome: 'Furtos', sensivel: false }],
   tiposLocal: [{ id: 'via_publica', nome: 'Via Pública' }],
   bairros: [{ id: 'centro', nome: 'Centro' }],

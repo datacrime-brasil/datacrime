@@ -151,7 +151,7 @@ npm run build   # gera web/dist/ com cópia de public/
 O front-end consome apenas `public/data/indice.json` e `public/data/AAAA.json`
 gerados pelo ETL; sem esses arquivos ele mostra estado de erro orientado a
 dados. A agregação ocorre no cliente por período, com cache por ano e filtros
-defensivos de privacidade (limiares 5/10 e sem reconstrução de suprimidos).
+defensivos de privacidade (limiares 4/10 e sem reconstrução de suprimidos).
 Detalhes em [`web/README.md`](web/README.md).
 
 ## Automação (GitHub Actions)

@@ -124,21 +124,21 @@ def test_t_priv_02_sensiveis_fora_de_celulas_e_bairros(
     assert any(entrada[1] == categoria for entrada in doc["totaisMunicipio"])
 
 
-# T-PRIV-03: celulas >= 5; 4 omitidas, 5 mantidas.
+# T-PRIV-03: celulas >= 4; 3 omitidas, 4 mantidas.
 def test_t_priv_03_limiar_de_celula(references: ReferenceData, polygon: BaseGeometry) -> None:
+    doc3 = _doc(_frame(natureza="FURTO - OUTROS", n=3), references, polygon)
+    assert doc3["celulas"] == []
     doc4 = _doc(_frame(natureza="FURTO - OUTROS", n=4), references, polygon)
-    assert doc4["celulas"] == []
-    doc5 = _doc(_frame(natureza="FURTO - OUTROS", n=5), references, polygon)
-    assert len(doc5["celulas"]) == 1
-    assert doc5["celulas"][0][4] == 5
+    assert len(doc4["celulas"]) == 1
+    assert doc4["celulas"][0][4] == 4
 
 
-# T-PRIV-04: bairros >= 5; 4 omitidos, 5 mantidos.
+# T-PRIV-04: bairros >= 4; 3 omitidos, 4 mantidos.
 def test_t_priv_04_limiar_de_bairro(references: ReferenceData, polygon: BaseGeometry) -> None:
+    doc3 = _doc(_frame(natureza="FURTO - OUTROS", n=3), references, polygon)
+    assert doc3["bairros"] == []
     doc4 = _doc(_frame(natureza="FURTO - OUTROS", n=4), references, polygon)
-    assert doc4["bairros"] == []
-    doc5 = _doc(_frame(natureza="FURTO - OUTROS", n=5), references, polygon)
-    assert doc5["bairros"] == [[doc5["bairros"][0][0], "centro", "furtos", 5]]
+    assert doc4["bairros"] == [[doc4["bairros"][0][0], "centro", "furtos", 4]]
 
 
 # T-PRIV-05: categorias sensíveis >= 10 em totais/recortes; 9 omitidas.
@@ -190,9 +190,9 @@ def test_t_priv_08_somente_cubos_suprimidos(
 ) -> None:
     doc = _doc(_frame(natureza="FURTO - OUTROS", n=5), references, polygon)
     for entrada in doc["celulas"]:
-        assert entrada[4] >= 5
+        assert entrada[4] >= references.politica["limiares"]["celula"]
     for entrada in doc["bairros"]:
-        assert entrada[3] >= 5
+        assert entrada[3] >= references.politica["limiares"]["bairro"]
     for entrada in doc["totaisMunicipio"] + doc["recortesAmplos"]:
         categoria = entrada[1]
         if categoria in references.categorias_sensiveis:

@@ -69,13 +69,18 @@ def test_build_public_data_cubre_anos_e_suprime_corretamente(
         [_dia("2022-02-01"), "furtos", 2],
         [_dia("2022-03-10"), "violencia_domestica", 10],
     ]
-    # celulas: só furtos do Centro (5, não sensível, total 5); demais suprimidas
-    assert len(doc2022["celulas"]) == 1
+    # celulas: furtos do Centro 5 e roubos no Jd. Macarenco 4 (limiar atual = 4)
+    assert len(doc2022["celulas"]) == 2
     assert doc2022["celulas"][0][0] == _dia("2022-01-10")
     assert doc2022["celulas"][0][2:] == ["furtos", "nao_classificado", 5]
+    assert doc2022["celulas"][1][0] == _dia("2022-01-11")
+    assert doc2022["celulas"][1][2:] == ["roubos", "nao_classificado", 4]
 
-    # bairros: só Centro 5; JD Macarenco 4 suprimido; nao_classificado excluído
-    assert doc2022["bairros"] == [[_dia("2022-01-10"), "centro", "furtos", 5]]
+    # bairros: Centro 5 e Jd. Macarenco 4; nao_classificado excluído
+    assert doc2022["bairros"] == [
+        [_dia("2022-01-10"), "centro", "furtos", 5],
+        [_dia("2022-01-11"), "jardim_macarengo", "roubos", 4],
+    ]
 
     # recortes: violencia_domestica 10 mantido; crimes_sexuais 9 omitido
     assert doc2022["recortesAmplos"] == [["2022-03", "violencia_domestica", 10]]
@@ -107,12 +112,12 @@ def test_build_public_data_cubre_anos_e_suprime_corretamente(
     assert indice["cobertura"]["preliminar"] is True
     assert indice["anos"]["2026"]["preliminar"] is True
     assert indice["anos"]["2022"]["fim"] == "2022-03-10"
-    assert indice["politicaPrivacidadeVersao"] == 2
+    assert indice["politicaPrivacidadeVersao"] == 3
     assert len(indice["categorias"]) == 12
     assert len(indice["tiposLocal"]) == 31
     assert len(indice["bairros"]) == 245
     assert indice["qualidadePorArquivo"]["2022"]["linhasSaoCarlos"] == 33
-    # Contagens de fallback abaixo do limiar não são publicadas (sensível=10; bairro=5)
+    # Contagens de fallback abaixo do limiar não são publicadas (sensível=10; bairro=4)
     assert "registrosNaturezaNaoClassificada" not in indice["qualidadePorArquivo"]["2026"]
     assert "registrosBairroNaoClassificado" not in indice["qualidadePorArquivo"]["2022"]
 
@@ -251,10 +256,10 @@ def test_cli_etl_gera_arquivos_a_partir_de_xlsx(tmp_path) -> None:
     ("mutacao", "mensagem"),
     [
         (lambda d: d["celulas"][0].__setitem__(2, "homicidios"), "sensível"),
-        (lambda d: d["celulas"][0].__setitem__(4, 4), "limiar"),
+        (lambda d: d["celulas"][0].__setitem__(4, 3), "limiar"),
         (lambda d: d["totaisMunicipio"].__setitem__(0, [0, "homicidios", 9]), "limiar"),
         (lambda d: d["bairros"].__setitem__(0, [0, "nao_classificado", "furtos", 5]), "fallback"),
-        (lambda d: d["bairros"].__setitem__(0, [0, "centro", "furtos", 4]), "limiar"),
+        (lambda d: d["bairros"].__setitem__(0, [0, "centro", "furtos", 3]), "limiar"),
         (lambda d: d["recortesAmplos"].__setitem__(0, ["2022-03", "furtos", 10]), "não sensível"),
         (lambda d: d["celulas"][0].__setitem__(1, "nao-e-h3"), "H3"),
         (lambda d: d.__setitem__("extra", 1), "não permitidas"),

@@ -1,6 +1,12 @@
 import { cellToBoundary, cellToLatLng } from 'h3-js';
-import { AttributionControl, Map as MapLibreMap, NavigationControl } from 'maplibre-gl';
+import {
+  AttributionControl,
+  Map as MapLibreMap,
+  NavigationControl,
+  setWorkerUrl,
+} from 'maplibre-gl';
 import type { GeoJSONSource, MapMouseEvent } from 'maplibre-gl';
+import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { CellAggregate } from '../data/aggregation';
 import type { Camada } from '../data/urlState';
@@ -56,6 +62,7 @@ export function MapView({ cells, camada, selectedCellId, onSelectCell }: MapView
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
     try {
+      setWorkerUrl(maplibreWorkerUrl);
       const map = new MapLibreMap({
         container: containerRef.current,
         style: 'https://tiles.openfreemap.org/styles/liberty',

@@ -12,7 +12,8 @@ export function CellsTable({ cells, index, selectedCellId, onSelectCell }: Cells
   if (cells.length === 0) {
     return (
       <p className="text-sm text-slate-600">
-        Nenhuma célula publicável para os filtros selecionados (limiar de privacidade: 5 registros).
+        Nenhuma célula publicável para os filtros selecionados (limiar de privacidade:{' '}
+        {index.limiares.celula} registros).
       </p>
     );
   }
@@ -23,8 +24,8 @@ export function CellsTable({ cells, index, selectedCellId, onSelectCell }: Cells
         Tabela equivalente de células H3
       </h3>
       <p className="text-xs text-slate-600">
-        Células H3 resolução 9 com 5 ou mais registros publicados; nomes de categoria apenas para
-        leitura.
+        Células H3 resolução 9 com {index.limiares.celula} ou mais registros publicados; nomes de
+        categoria apenas para leitura.
       </p>
       <div className="max-h-72 overflow-auto rounded border border-slate-200">
         <table className="w-full border-collapse text-left text-sm">
@@ -93,7 +94,8 @@ export function BairrosTable({ bairros, index }: BairrosTableProps) {
       </div>
       {bairros.length === 0 ? (
         <p className="text-sm text-slate-600">
-          Nenhum bairro com 5 ou mais registros publicados para os filtros selecionados.
+          Nenhum bairro com {index.limiares.bairro} ou mais registros publicados para os filtros
+          selecionados.
         </p>
       ) : (
         <div className="overflow-x-auto rounded border border-slate-200">

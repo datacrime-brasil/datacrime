@@ -53,7 +53,7 @@ web/
 ## Privacidade e UX
 
 - Consome apenas `public/data/indice.json` e `AAAA.json` já suprimidos:
-  célula/bairro >= 5; categoria sensível >= 10 e só em totais municipais/mensais.
+  célula/bairro >= 4; categoria sensível >= 10 e só em totais municipais/mensais.
 - Não infere contagens omitidas (sem subtração/combinação de recortes).
 - Categoria sensível selecionada oculta mapa e bairros, mantendo totais
   municipais.

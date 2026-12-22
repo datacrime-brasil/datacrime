@@ -40,7 +40,7 @@ Portanto, não é possível afirmar que exista autorização irrestrita de redis
 
 | Diretriz / risco | Situação do projeto |
 |---|---|
-| Não identificar pessoas | Regra central da #6: sem endereços, coordenadas exatas, números de BO ou registros individuais; categorias sensíveis nunca por célula/bairro; supressão mínima de 5/10. |
+| Não identificar pessoas | Regra central da #6: sem endereços, coordenadas exatas, números de BO ou registros individuais; categorias sensíveis nunca por célula/bairro; supressão mínima de 4/10 (política v3). |
 | Uso estatístico sem identificação | O site publica apenas contagens agregadas; a pesquisa/estatística é compatível com a exceção do art. 31, § 3º, II, da LAI, sem que isso seja tratado como salvo-conduto automático. |
 | Finalidade e boa-fé (LGPD art. 7º, § 3º) | Finalidade declarada: transparência e visualização agregada de registros de segurança pública; sem finalidade comercial atual. |
 | Dados abertos/reutilização | O PDA estimula reutilização; o projeto contribui com derivados agregados e atribuição à fonte. |

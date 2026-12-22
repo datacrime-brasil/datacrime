@@ -85,9 +85,9 @@ Os registros de cada cubo são arrays no formato:
 - `totaisMunicipio`: `[diaDoAno, categoriaId, total]` — todas as categorias;
   categorias sensíveis com `total < 10` omitidas.
 - `celulas`: `[diaDoAno, celulaId, categoriaId, tipoLocalId, total]` — somente
-  categorias não sensíveis; `total >= 5`; H3 resolução >= 9.
+  categorias não sensíveis; `total >= 4`; H3 resolução >= 9.
 - `bairros`: `[diaDoAno, bairroId, categoriaId, total]` — somente categorias
-  não sensíveis; `total >= 5`; `bairroId = nao_classificado` excluído.
+  não sensíveis; `total >= 4`; `bairroId = nao_classificado` excluído.
 - `recortesAmplos`: `[mes, categoriaId, total]` — somente categorias sensíveis;
   `mes` no formato `AAAA-MM`; `total >= 10`; sem recorte geográfico.
 
@@ -124,7 +124,7 @@ Contém a metadata consumida pelo site:
     }
   },
   "politicaPrivacidadeVersao": 2,
-  "limiares": {"celula": 5, "bairro": 5, "categoriaSensivel": 10},
+  "limiares": {"celula": 4, "bairro": 4, "categoriaSensivel": 10},
   "categorias": [],
   "tiposLocal": [],
   "bairros": [],
@@ -145,21 +145,21 @@ provenientes de `data/dicionario.json` e `data/bairros.json`.
 `qualidadePorArquivo` registra métricas agregadas de qualidade por arquivo de
 origem. Contagens de fallback (`registrosNaturezaNaoClassificada` e
 `registrosBairroNaoClassificado`) só são publicadas quando atingem os
-respectivos limiares (10 e 5); abaixo disso são omitidas.
+respectivos limiares (10 e 4); abaixo disso são omitidas.
 
 ## 5. Privacidade e validação
 
 Antes de gravar `public/data/AAAA.json`, o exporter valida o documento contra
 `data/politica-privacidade.json` (fail closed): chaves permitidas, ausência de
 colunas brutas/coordenadas, categorias sensíveis fora de `celulas`/`bairros`,
-limiares 5/10, `bairroId = nao_classificado` excluído e IDs válidos. Os testes
+limiares 4/10, `bairroId = nao_classificado` excluído e IDs válidos. Os testes
 automatizados seguem `T-PRIV-01..11`.
 
 ## 6. Regras de exibição no front-end e CSV
 
 - Consumir somente os cubos públicos já suprimidos; a interface nunca recebe
   contagens abaixo dos limiares.
-- Células e bairros com menos de **5** registros não existem nos cubos e não
+- Células e bairros com menos de **4** registros não existem nos cubos e não
   devem ser exibidos, exportados ou inferidos por diferença/combinação.
 - Categorias sensíveis com menos de **10** registros não existem em
   `totaisMunicipio`/`recortesAmplos` e nunca aparecem em `celulas`/`bairros`.
